@@ -1,0 +1,16 @@
+@theme static {
+  --color-institute-primary: #d7a452;
+  --color-primary-light: #dcaf67;
+  --color-primary-dark: #d2993d;
+  --color-accent-orange: #eea72c;
+  --color-accent-dark: #d5931e;
+  --color-burgundy: #bd0039;
+  --color-warm-cream: #fff8ed;
+  --color-soft-cream: #fcf2e0;
+  --color-ivory: #fbf7f0;
+  --color-surface: #ffffff;
+  --color-text-primary: #222222;
+  --color-text-secondary: #333333;
+  --color-text-muted: #444444;
+  --color-rule: #dddddd;
+}

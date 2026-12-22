@@ -1,0 +1,340 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-21T14:43:05.232220+00:00",
+  "title": "Design System: IISRR",
+  "extensions": {
+    "colorMeta": {
+      "institute-primary": {
+        "displayName": "Institute Primary",
+        "canonical": "#d7a452",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0312 57.0)",
+          "oklch(26% 0.0541 57.0)",
+          "oklch(38% 0.0624 57.0)",
+          "oklch(49% 0.0624 57.0)",
+          "oklch(61% 0.0624 57.0)",
+          "oklch(72% 0.0624 57.0)",
+          "oklch(84% 0.0400 57.0)",
+          "oklch(95% 0.0125 57.0)"
+        ]
+      },
+      "primary-light": {
+        "displayName": "Primary Light",
+        "canonical": "#dcaf67",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0313 56.9)",
+          "oklch(26% 0.0542 56.9)",
+          "oklch(38% 0.0626 56.9)",
+          "oklch(49% 0.0626 56.9)",
+          "oklch(61% 0.0626 56.9)",
+          "oklch(72% 0.0626 56.9)",
+          "oklch(84% 0.0400 56.9)",
+          "oklch(95% 0.0125 56.9)"
+        ]
+      },
+      "primary-dark": {
+        "displayName": "Primary Dark",
+        "canonical": "#d2993d",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0312 57.0)",
+          "oklch(26% 0.0540 57.0)",
+          "oklch(38% 0.0623 57.0)",
+          "oklch(49% 0.0623 57.0)",
+          "oklch(61% 0.0623 57.0)",
+          "oklch(72% 0.0623 57.0)",
+          "oklch(84% 0.0399 57.0)",
+          "oklch(95% 0.0125 57.0)"
+        ]
+      },
+      "accent-orange": {
+        "displayName": "Accent Orange",
+        "canonical": "#eea72c",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0425 58.0)",
+          "oklch(26% 0.0737 58.0)",
+          "oklch(38% 0.0851 58.0)",
+          "oklch(49% 0.0851 58.0)",
+          "oklch(61% 0.0851 58.0)",
+          "oklch(72% 0.0851 58.0)",
+          "oklch(84% 0.0545 58.0)",
+          "oklch(95% 0.0170 58.0)"
+        ]
+      },
+      "accent-dark": {
+        "displayName": "Accent Dark",
+        "canonical": "#d5931e",
+        "role": "primary",
+        "tonalRamp": [
+          "oklch(15% 0.0377 58.4)",
+          "oklch(26% 0.0653 58.4)",
+          "oklch(38% 0.0753 58.4)",
+          "oklch(49% 0.0753 58.4)",
+          "oklch(61% 0.0753 58.4)",
+          "oklch(72% 0.0753 58.4)",
+          "oklch(84% 0.0482 58.4)",
+          "oklch(95% 0.0151 58.4)"
+        ]
+      },
+      "burgundy": {
+        "displayName": "Burgundy",
+        "canonical": "#bd0039",
+        "role": "secondary",
+        "tonalRamp": [
+          "oklch(15% 0.0500 1.9)",
+          "oklch(26% 0.0867 1.9)",
+          "oklch(38% 0.1000 1.9)",
+          "oklch(49% 0.1000 1.9)",
+          "oklch(61% 0.1000 1.9)",
+          "oklch(72% 0.1000 1.9)",
+          "oklch(84% 0.0640 1.9)",
+          "oklch(95% 0.0200 1.9)"
+        ]
+      },
+      "warm-cream": {
+        "displayName": "Warm Cream",
+        "canonical": "#fff8ed",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0500 56.7)",
+          "oklch(26% 0.0867 56.7)",
+          "oklch(38% 0.1000 56.7)",
+          "oklch(49% 0.1000 56.7)",
+          "oklch(61% 0.1000 56.7)",
+          "oklch(72% 0.1000 56.7)",
+          "oklch(84% 0.0640 56.7)",
+          "oklch(95% 0.0200 56.7)"
+        ]
+      },
+      "soft-cream": {
+        "displayName": "Soft Cream",
+        "canonical": "#fcf2e0",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0412 58.6)",
+          "oklch(26% 0.0714 58.6)",
+          "oklch(38% 0.0824 58.6)",
+          "oklch(49% 0.0824 58.6)",
+          "oklch(61% 0.0824 58.6)",
+          "oklch(72% 0.0824 58.6)",
+          "oklch(84% 0.0527 58.6)",
+          "oklch(95% 0.0165 58.6)"
+        ]
+      },
+      "ivory": {
+        "displayName": "Ivory",
+        "canonical": "#fbf7f0",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0289 58.2)",
+          "oklch(26% 0.0502 58.2)",
+          "oklch(38% 0.0579 58.2)",
+          "oklch(49% 0.0579 58.2)",
+          "oklch(61% 0.0579 58.2)",
+          "oklch(72% 0.0579 58.2)",
+          "oklch(84% 0.0371 58.2)",
+          "oklch(95% 0.0116 58.2)"
+        ]
+      },
+      "surface": {
+        "displayName": "Surface",
+        "canonical": "#ffffff",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0000 20.0)",
+          "oklch(26% 0.0000 20.0)",
+          "oklch(38% 0.0000 20.0)",
+          "oklch(49% 0.0000 20.0)",
+          "oklch(61% 0.0000 20.0)",
+          "oklch(72% 0.0000 20.0)",
+          "oklch(84% 0.0000 20.0)",
+          "oklch(95% 0.0000 20.0)"
+        ]
+      },
+      "text-primary": {
+        "displayName": "Text Primary",
+        "canonical": "#222222",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0000 20.0)",
+          "oklch(26% 0.0000 20.0)",
+          "oklch(38% 0.0000 20.0)",
+          "oklch(49% 0.0000 20.0)",
+          "oklch(61% 0.0000 20.0)",
+          "oklch(72% 0.0000 20.0)",
+          "oklch(84% 0.0000 20.0)",
+          "oklch(95% 0.0000 20.0)"
+        ]
+      },
+      "text-secondary": {
+        "displayName": "Text Secondary",
+        "canonical": "#333333",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0000 20.0)",
+          "oklch(26% 0.0000 20.0)",
+          "oklch(38% 0.0000 20.0)",
+          "oklch(49% 0.0000 20.0)",
+          "oklch(61% 0.0000 20.0)",
+          "oklch(72% 0.0000 20.0)",
+          "oklch(84% 0.0000 20.0)",
+          "oklch(95% 0.0000 20.0)"
+        ]
+      },
+      "text-muted": {
+        "displayName": "Text Muted",
+        "canonical": "#444444",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0000 20.0)",
+          "oklch(26% 0.0000 20.0)",
+          "oklch(38% 0.0000 20.0)",
+          "oklch(49% 0.0000 20.0)",
+          "oklch(61% 0.0000 20.0)",
+          "oklch(72% 0.0000 20.0)",
+          "oklch(84% 0.0000 20.0)",
+          "oklch(95% 0.0000 20.0)"
+        ]
+      },
+      "rule": {
+        "displayName": "Rule",
+        "canonical": "#dddddd",
+        "role": "neutral",
+        "tonalRamp": [
+          "oklch(15% 0.0000 20.0)",
+          "oklch(26% 0.0000 20.0)",
+          "oklch(38% 0.0000 20.0)",
+          "oklch(49% 0.0000 20.0)",
+          "oklch(61% 0.0000 20.0)",
+          "oklch(72% 0.0000 20.0)",
+          "oklch(84% 0.0000 20.0)",
+          "oklch(95% 0.0000 20.0)"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Opening title"
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section heading"
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Entry heading"
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Reading copy"
+      }
+    },
+    "shadows": [
+      {
+        "name": "dropdown",
+        "value": "0 18px 28px rgb(34 34 34 / 14%)",
+        "purpose": "Desktop navigation"
+      },
+      {
+        "name": "journal",
+        "value": "-6px 2px 0 #dddddd, 0 24px 32px rgb(34 34 34 / 80%)",
+        "purpose": "Journal cover"
+      }
+    ],
+    "motion": [
+      {
+        "name": "link",
+        "value": "0.2s",
+        "purpose": "Arrow and color transitions"
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "compact",
+        "value": "1120px"
+      },
+      {
+        "name": "drawer",
+        "value": "940px"
+      },
+      {
+        "name": "mobile",
+        "value": "700px"
+      },
+      {
+        "name": "narrow",
+        "value": "365px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Author Guidelines",
+      "kind": "button",
+      "refersTo": "solid",
+      "description": "Action on paper",
+      "html": "<a class=\"ds-solid\" href=\"#\">Author Guidelines</a>",
+      "css": ".ds-solid{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#bd0039;color:#ffffff;padding:13px 22px;border-radius:3px;font:650 15px/1.55 'DM Sans',sans-serif;text-decoration:none;transition:background-color .2s}.ds-solid:hover,.ds-solid:active{background:#222222;color:#ffffff}.ds-solid:focus-visible{outline:3px solid #bd0039;outline-offset:3px;box-shadow:0 0 0 3px white}"
+    },
+    {
+      "name": "Explore Research",
+      "kind": "button",
+      "refersTo": "gold",
+      "description": "Primary photographic action",
+      "html": "<a class=\"ds-gold\" href=\"#\">Explore Research</a>",
+      "css": ".ds-gold{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#d7a452;color:#222222;padding:13px 22px;border-radius:3px;font:650 15px/1.55 'DM Sans',sans-serif;text-decoration:none;transition:background-color .2s}.ds-gold:hover,.ds-gold:active{background:#ffffff;color:#222222}.ds-gold:focus-visible{outline:3px solid #bd0039;outline-offset:3px;box-shadow:0 0 0 3px white}"
+    },
+    {
+      "name": "Read Latest Journal",
+      "kind": "button",
+      "refersTo": "outline",
+      "description": "Secondary action on charcoal",
+      "html": "<a class=\"ds-outline\" href=\"#\">Read Latest Journal</a>",
+      "css": ".ds-outline{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#222222;color:#ffffff;padding:13px 22px;border:1px solid #fffc;border-radius:3px;font:650 15px/1.55 'DM Sans',sans-serif;text-decoration:none;transition:background-color .2s}.ds-outline:hover,.ds-outline:active{background:#ffffff;color:#222222}.ds-outline:focus-visible{outline:3px solid #bd0039;outline-offset:3px;box-shadow:0 0 0 3px white}"
+    },
+    {
+      "name": "Home",
+      "kind": "nav",
+      "refersTo": "navigation",
+      "description": "Masthead destination",
+      "html": "<a class=\"ds-navigation\" href=\"#\">Home</a>",
+      "css": ".ds-navigation{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#ffffff;color:#222222;padding:14px 0;border-radius:0px;font:600 15px/1.55 'DM Sans',sans-serif;text-decoration:none;transition:background-color .2s}.ds-navigation:hover,.ds-navigation:active{background:#ffffff;color:#222222}.ds-navigation:focus-visible{outline:3px solid #bd0039;outline-offset:3px;box-shadow:0 0 0 3px white}.ds-navigation:hover,.ds-navigation:active,.ds-navigation[aria-current]{box-shadow:inset 0 -3px #d7a452}"
+    },
+    {
+      "name": "Journal issues",
+      "kind": "nav",
+      "refersTo": "panel-link",
+      "description": "Dropdown destination",
+      "html": "<a class=\"ds-panel-link\" href=\"#\">Journal issues</a>",
+      "css": ".ds-panel-link{display:inline-flex;align-items:center;min-height:44px;box-sizing:border-box;background:#ffffff;color:#222222;padding:12px;border-radius:0px;font:600 15px/1.55 'DM Sans',sans-serif;text-decoration:none;transition:background-color .2s}.ds-panel-link:hover,.ds-panel-link:active{background:#fbf7f0;color:#222222}.ds-panel-link:focus-visible{outline:3px solid #bd0039;outline-offset:3px;box-shadow:0 0 0 3px white}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Illustrated field report",
+    "overview": "The institute seal and ruled masthead introduce a photograph from the field. Keep people in view as the crop changes. A dark wash gives the headline space beside the action.\n\nCarry the rhythm of a journal into the page. Use a warm cream contents strip for quick reference and fine lines between entries.",
+    "keyCharacteristics": [
+      "Documentary photography with a short caption",
+      "Gold italic emphasis on charcoal",
+      "Serif headings above sans-serif copy"
+    ],
+    "rules": [
+      {
+        "name": "The Dropdown Rule",
+        "body": "Float desktop menus over the page with `0 18px 28px rgb(34 34 34 / 14%)`. Remove the shadow when the menu expands inside the drawer.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep action targets at least 44px high.",
+      "Do preserve the 3px focus outline and white separation."
+    ],
+    "donts": [
+      "Don't use light gold for small text on paper.",
+      "Don't stretch reading paragraphs past 64ch."
+    ]
+  }
+}
