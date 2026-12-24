@@ -1,3 +1,4 @@
+import { workshop } from "@/features/conferences/data/workshop";
 import { links, official, uploads } from "@/config/site.config";
 import type { Home } from "../types/home.types";
 const current = {
@@ -42,7 +43,7 @@ export const homeData: Home = {
   activities: [dance, lesson, survey],
   gallery: [
     {
-      src: "/images/workshops/005.jpg",
+      src: workshop.src,
       alt: "Participants at the opening ceremony",
       caption: "Workshop opening, Kolkata",
     },
@@ -120,9 +121,9 @@ export const homeData: Home = {
   ],
   events: [
     {
-      title: "Students’ Incubation Workshop on Sustainable Development",
-      start: "2025-04-29",
-      end: "2025-04-29",
+      title: workshop.title,
+      start: workshop.start,
+      end: workshop.start,
       location: "The Asiatic Society, Kolkata",
       category: "Workshop",
       registration: "Closed",

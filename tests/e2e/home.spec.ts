@@ -24,8 +24,11 @@ test("navigation, focus and gallery", async ({ page }) => {
     await page.keyboard.press("Escape");
     await expect(open).toBeFocused();
   } else {
-    await about.click();
-    await page.locator("h1").click();
+    await about.hover();
+    await expect(about).toHaveAttribute("aria-expanded", "true");
+    await page.getByRole("link", { name: "The institute", exact: true }).hover();
+    await expect(about).toHaveAttribute("aria-expanded", "true");
+    await page.getByRole("heading", { level: 1 }).hover({ position: { x: 10, y: 10 } });
     await expect(about).toHaveAttribute("aria-expanded", "false");
   }
   await page.getByRole("button", { name: "Next photograph" }).click();

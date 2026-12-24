@@ -7,6 +7,7 @@ import { Action } from "@/components/shared/CallToAction";
 
 function NavItems({ close }: { close?: () => void }) {
   const [open, set] = useState("");
+  const mouse = useRef(false);
   const nav = useRef<HTMLElement>(null);
   return (
     <nav
@@ -37,30 +38,53 @@ function NavItems({ close }: { close?: () => void }) {
             {label}
           </a>
         ) : (
-          <div key={label} className="dropdown">
+          <div
+            key={label}
+            className="dropdown"
+            onPointerEnter={(e) => {
+              if (!close && e.pointerType === "mouse") set(label);
+            }}
+            onPointerLeave={(e) => {
+              if (
+                !close &&
+                e.pointerType === "mouse" &&
+                !e.currentTarget.querySelector("a:focus")
+              ) {
+                set((current) => (current === label ? "" : current));
+              }
+            }}
+          >
             <button
               aria-expanded={open === label}
               onMouseDown={(e) => e.currentTarget.focus()}
-              onClick={() => set(open === label ? "" : label)}
+              onPointerDown={(e) => {
+                mouse.current = e.pointerType === "mouse";
+              }}
+              onClick={(e) => {
+                if (close || !mouse.current || e.detail === 0) {
+                  set(open === label ? "" : label);
+                }
+              }}
             >
               {label}
               <ChevronDown size={14} />
             </button>
             {open === label && (
-              <div className="panel">
+              <ul className="panel">
                 {target.map(([name, href]) => (
-                  <a
-                    key={name}
-                    href={href}
-                    onClick={() => {
-                      set("");
-                      close?.();
-                    }}
-                  >
-                    {name}
-                  </a>
+                  <li key={name}>
+                    <a
+                      href={href}
+                      onClick={() => {
+                        set("");
+                        close?.();
+                      }}
+                    >
+                      {name}
+                    </a>
+                  </li>
                 ))}
-              </div>
+              </ul>
             )}
           </div>
         ),

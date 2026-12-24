@@ -1,0 +1,14 @@
+.institute {
+  :focus-visible {
+    outline: 3px solid var(--color-focus);
+    outline-offset: 3px;
+    box-shadow: 0 0 0 3px var(--color-surface);
+  }
+  main:focus {
+    outline: 0;
+  }
+  ::selection {
+    color: var(--text);
+    background: var(--light);
+  }
+}

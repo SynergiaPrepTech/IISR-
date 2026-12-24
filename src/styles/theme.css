@@ -1,16 +1,41 @@
 @theme static {
+  /* Brand */
   --color-institute-primary: #d7a452;
   --color-primary-light: #dcaf67;
   --color-primary-dark: #d2993d;
+  /* Accent */
   --color-accent-orange: #eea72c;
   --color-accent-dark: #d5931e;
   --color-burgundy: #bd0039;
+  /* Background and surface */
   --color-warm-cream: #fff8ed;
   --color-soft-cream: #fcf2e0;
   --color-ivory: #fbf7f0;
   --color-surface: #ffffff;
+  /* Gold reading surfaces keep burgundy links legible at body size. */
+  --color-gold-page: color-mix(
+    in srgb,
+    var(--color-accent-orange) 38%,
+    var(--color-warm-cream)
+  );
+  --color-gold-band: color-mix(
+    in srgb,
+    var(--color-accent-orange) 49%,
+    var(--color-soft-cream)
+  );
+  --color-gold-link: color-mix(in srgb, var(--color-burgundy) 80%, var(--color-text-primary));
+  /* Text */
   --color-text-primary: #222222;
   --color-text-secondary: #333333;
   --color-text-muted: #444444;
+  /* Borders */
   --color-rule: #dddddd;
+  --color-rule-muted: #d5d5d5;
+
+  /* Interactive and focus */
+  --color-link: var(--color-burgundy);
+  --color-focus: var(--color-burgundy);
+
+  /* Feedback */
+  --color-error: oklch(0.577 0.245 27.325);
 }

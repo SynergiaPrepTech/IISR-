@@ -57,20 +57,28 @@ async function Content() {
   if (!data) return <ErrorState />;
   return (
     <>
-      <HeroSection slides={data.slides} journal={data.journal} />
+      <HeroSection about={data.about} slides={data.slides} journal={data.journal} />
       <QuickAccessSection />
       <LatestAnnouncements announcements={data.announcements} />
       <FadeUp>
         <AboutSection about={data.about} />
       </FadeUp>
-      <FeaturedJournal journal={data.journal} />
+      <FadeUp>
+        <FeaturedJournal journal={data.journal} />
+      </FadeUp>
       <LatestResearch articles={data.articles} />
-      <ConferenceList events={data.events} today={kolkataDate(new Date())} />
+      <FadeUp>
+        <ConferenceList events={data.events} today={kolkataDate(new Date())} />
+      </FadeUp>
       <FadeUp>
         <CommunitySection activities={data.activities} />
       </FadeUp>
-      <GalleryPreview gallery={data.gallery} />
-      <CollaborationSection />
+      <FadeUp>
+        <GalleryPreview gallery={data.gallery} />
+      </FadeUp>
+      <FadeUp>
+        <CollaborationSection />
+      </FadeUp>
     </>
   );
 }

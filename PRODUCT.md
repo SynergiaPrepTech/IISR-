@@ -37,3 +37,4 @@ Serve international academics, professors, students, institutions, social develo
 - Give all three audiences equal priority on the public website.
 - Prioritize manuscript submission and status tracking in the author dashboard.
 - Clearly distinguish submitted manuscripts from published scholarly work.
+- IISRR uses its original heritage gold, golden orange, burgundy, cream, white and charcoal institutional palette. Future UI improvements must preserve this colour identity unless an explicit rebranding request is provided.

@@ -1,3 +1,5 @@
+import Image from "next/image";
+import { workshop } from "../data/workshop";
 import { links } from "@/config/site.config";
 import type { Home } from "@/features/home/types/home.types";
 import { formatDate } from "@/utils/formatDate";
@@ -29,6 +31,17 @@ export function ConferenceList({
         <div className="meetings">
           {list.map((e) => (
             <article key={e.title + e.start}>
+              {e.start === workshop.start && e.title === workshop.title && (
+                <a className="event-photo" href={e.url}>
+                  <Image
+                    src={workshop.src}
+                    alt={workshop.alt}
+                    width={1280}
+                    height={829}
+                    sizes="(max-width:700px) 89vw, (min-width:1570px) 640px, 42vw"
+                  />
+                </a>
+              )}
               <strong>
                 {e.category} · {formatDate(e.start)}
                 {e.start !== e.end && " – " + formatDate(e.end)}
