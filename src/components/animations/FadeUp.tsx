@@ -1,5 +1,6 @@
 "use client";
-import { motion, useReducedMotion } from "motion/react";
+import type { CSSProperties } from "react";
+import { useReveal } from "@/hooks/useReveal";
 export function FadeUp({
   children,
   delay = 0,
@@ -7,16 +8,15 @@ export function FadeUp({
   children: React.ReactNode;
   delay?: number;
 }) {
-  const reduced = useReducedMotion();
+  const { ref, state } = useReveal<HTMLDivElement>();
   return (
-    <motion.div
-      className="reveal"
-      initial={false}
-      whileInView={reduced ? undefined : { y: [34, 0], opacity: [0.35, 1] }}
-      viewport={{ once: true }}
-      transition={{ duration: 0.78, delay, ease: [0.22, 1, 0.36, 1] }}
+    <div
+      ref={ref}
+      className="reveal reveal-up"
+      data-reveal={state}
+      style={{ "--reveal-delay": `${delay}s` } as CSSProperties}
     >
       {children}
-    </motion.div>
+    </div>
   );
 }

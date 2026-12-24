@@ -18,7 +18,7 @@ export function FeaturedJournal({ journal: j }: Pick<Home, "journal">) {
               Online ISSN {j.online} · Print ISSN {j.print}
             </small>
             <div className="line">
-              <Action variant="gold" href={j.url}>
+              <Action variant="solid" href={j.url}>
                 Read issue
               </Action>
               <Action href={j.archive}>Browse archive</Action>
@@ -28,7 +28,7 @@ export function FeaturedJournal({ journal: j }: Pick<Home, "journal">) {
           {j.cover && (
             <figure>
               <figcaption>{j.cover.caption}</figcaption>
-              <Image src={j.cover.src} width={280} height={406} alt={j.cover.alt} />
+              <Image src={j.cover.src} width={360} height={520} alt={j.cover.alt} />
             </figure>
           )}
         </div>

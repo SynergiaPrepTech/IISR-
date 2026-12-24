@@ -14,14 +14,15 @@ export const navigation: [string, string | Item[]][] = [
       ["The institute", "#about"],
       ["Aims & objectives", links.aims],
       ["Governing body", official("governing-body")],
-      ["Institute membership", official("rules-regulafions")],
+      ["Rules & regulations", official("rules-regulafions")],
     ],
   ],
   [
     "Research",
     [
       ["Latest publications", "#research"],
-      ["Academic integrity", official("research")],
+      ["Plagiarism & academic integrity", official("research")],
+      ["Subject coverage", official("journal/subject-coverage")],
     ],
   ],
   [
@@ -31,6 +32,11 @@ export const navigation: [string, string | Item[]][] = [
       quick[1],
       ["Previous issues", links.archive],
       ["Editorial board", official("journal/editorial-board")],
+      ["About the journal", links.journal],
+      ["Membership & subscription", official("journal/membership-subscription")],
+      ["Subscribers", official("journal/subscription")],
+      ["Advertisement & sponsorship", official("advertisement")],
+      ["Archive", official("archive")],
     ],
   ],
   [
@@ -38,7 +44,14 @@ export const navigation: [string, string | Item[]][] = [
     [
       ["Events", "#events"],
       ["World Conference", links.meetings],
+      ["Upcoming", official("upcoming")],
       ["Announcements", links.notices],
+      ["Important dates", official("important-dates")],
+      ["Themes & sub-themes", official("theme-sub-themes")],
+      ["Registration fees", official("registration-fees")],
+      ["Online registration", official("online-registration")],
+      ["Previous programmes", official("previous")],
+      ["Conference proceedings", official("conference-proceedings")],
     ],
   ],
   [

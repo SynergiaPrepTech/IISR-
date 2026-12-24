@@ -8,9 +8,11 @@ import { TopBar } from "@/components/layout/header/TopBar";
 import { Footer } from "@/components/layout/footer/Footer";
 import { PageLoader } from "@/components/feedback/PageLoader";
 import { ErrorState } from "@/components/feedback/ErrorState";
+import { PageTransition } from "@/components/animations/PageTransition";
 import { FadeUp } from "@/components/animations/FadeUp";
 import { getHomePageData } from "@/features/home/services/home.service";
 import { ConferenceList } from "@/features/conferences/components/ConferenceList";
+import { WorkshopList } from "@/features/workshops/components/WorkshopList";
 import { HeroSection } from "@/features/home/components/HeroSection";
 import { QuickAccessSection } from "@/features/home/components/QuickAccessSection";
 import { LatestAnnouncements } from "@/features/home/components/LatestAnnouncements";
@@ -55,23 +57,35 @@ async function Content() {
     return null;
   });
   if (!data) return <ErrorState />;
+  const today = kolkataDate(new Date());
+  const isTraining = (e: { category: string }) => /workshop|training/i.test(e.category);
+  // The last activity photograph illustrates the research section when there is one to spare.
+  const activities =
+    data.activities.length > 1 ? data.activities.slice(0, -1) : data.activities;
+  const fieldwork = data.activities.length > 1 ? data.activities.at(-1) : undefined;
   return (
     <>
-      <HeroSection about={data.about} slides={data.slides} journal={data.journal} />
+      <HeroSection slides={data.slides} />
       <QuickAccessSection />
       <LatestAnnouncements announcements={data.announcements} />
       <FadeUp>
         <AboutSection about={data.about} />
       </FadeUp>
+      <LatestResearch articles={data.articles} photo={fieldwork} />
       <FadeUp>
         <FeaturedJournal journal={data.journal} />
       </FadeUp>
-      <LatestResearch articles={data.articles} />
       <FadeUp>
-        <ConferenceList events={data.events} today={kolkataDate(new Date())} />
+        <ConferenceList
+          events={data.events.filter((e) => !isTraining(e))}
+          today={today}
+        />
       </FadeUp>
       <FadeUp>
-        <CommunitySection activities={data.activities} />
+        <WorkshopList events={data.events.filter(isTraining)} today={today} />
+      </FadeUp>
+      <FadeUp>
+        <CommunitySection activities={activities} />
       </FadeUp>
       <FadeUp>
         <GalleryPreview gallery={data.gallery} />
@@ -92,6 +106,7 @@ export default function Home() {
       <a href="#main" className="skip">
         Skip to content
       </a>
+      <PageTransition />
       <TopBar />
       <Header />
       <main id="main" tabIndex={-1}>

@@ -1,7 +1,9 @@
+import { Loader } from "./Loader";
 export function PageLoader() {
   return (
-    <p role="status" className="wrap space">
-      Loading IISRR publications and programmes…
-    </p>
+    <div role="status" className="page-loader">
+      <Loader />
+      <p>Loading IISRR publications and programmes…</p>
+    </div>
   );
 }

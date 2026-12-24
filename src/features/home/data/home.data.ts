@@ -12,6 +12,23 @@ const talk = {
   alt: "A student addresses a packed hall at the Asiatic Society",
   caption: "Students’ Incubation Workshop, Kolkata",
 };
+const warren = {
+  src: "/images/activities/1.webp",
+  alt: "Dr. Robin Warren seated between a fellow delegate and Dr. Asit Kr. Das in a conference hall",
+  caption:
+    "Nobel laureate Dr. Robin Warren (middle) and Dr. Asit Kr. Das, Director, IISRR, at the World Conference on Science & Technology Education, Perth, Australia, 12 July 2007",
+};
+const doherty = {
+  src: "/images/activities/2.webp",
+  alt: "Professor Peter Doherty, right, standing beside Dr. Asit Kr. Das",
+  caption: "Nobel laureate Prof. Peter Doherty with Dr. Asit Kr. Das, Director, IISRR",
+};
+const delegates = {
+  src: "/images/activities/6.webp",
+  alt: "Scientists from several countries seated around a dinner table with Dr. Asit Kr. Das",
+  caption:
+    "Scientists from different countries with Dr. Asit Kr. Das, Director, IISRR, at the Town Hall, Perth, Australia, during the World Conference on Science & Technology Education, 11 July 2007",
+};
 const dance = {
   src: "/images/activities/5.webp",
   alt: "Students practise dance outdoors beneath the trees",
@@ -38,16 +55,82 @@ const hall = {
   caption: "Vidyasagar Hall, the Asiatic Society, Kolkata",
 };
 export const homeData: Home = {
-  slides: [talk, dance, museum],
+  slides: [
+    {
+      ...warren,
+      objectPosition: "50% 30%",
+      mobileObjectPosition: "66% 30%",
+      mobileWide: true,
+      story: {
+        title: "Nobel laureate Dr. Robin Warren",
+        description: "With Dr. Asit Kr. Das, Director, IISRR · Perth, Australia, 2007",
+        cta: { label: "Explore Research", href: "#research" },
+      },
+    },
+    {
+      ...doherty,
+      objectPosition: "50% 0%",
+      mobileObjectPosition: "55% 0%",
+      story: {
+        title: "Nobel laureate Prof. Peter Doherty",
+        description: "With Dr. Asit Kr. Das, Director, IISRR",
+        cta: { label: "About IISRR", href: "#about" },
+      },
+    },
+    {
+      ...lesson,
+      objectPosition: "50% 60%",
+      mobileObjectPosition: "30% 60%",
+      story: {
+        title: "Empowering Communities Through Education",
+        description: "Student workshop, Royal Chhow Academy, Purulia",
+        cta: { label: "Explore Activities", href: "#activities" },
+      },
+    },
+    {
+      ...survey,
+      objectPosition: "50% 40%",
+      mobileObjectPosition: "24% 40%",
+      story: {
+        title: "Understanding Society Through Field Research",
+        description: "Kadapara dumping ground, Kolkata",
+        cta: { label: "Discover Research", href: "#research" },
+      },
+    },
+    {
+      ...dance,
+      objectPosition: "50% 30%",
+      mobileObjectPosition: "38% 30%",
+      story: {
+        title: "Preserving Culture, Creating Opportunities",
+        description: "Cultural workshop, Royal Chhow Academy, Purulia",
+        cta: { label: "View Programmes", href: links.training },
+      },
+    },
+    {
+      ...delegates,
+      objectPosition: "50% 30%",
+      mobileObjectPosition: "72% 30%",
+      story: {
+        title: "Building International Research Connections",
+        description:
+          "Scientists from different countries with Dr. Asit Kr. Das · Perth, Australia, 2007",
+        cta: { label: "Explore Conferences", href: "#events" },
+      },
+    },
+  ],
   about: hall,
   activities: [dance, lesson, survey],
   gallery: [
+    warren,
+    talk,
     {
       src: workshop.src,
       alt: "Participants at the opening ceremony",
       caption: "Workshop opening, Kolkata",
     },
     museum,
+    delegates,
     {
       src: "/images/gallery/harbour.jpg",
       alt: "Fishing boats and workers on the shore",
@@ -58,6 +141,7 @@ export const homeData: Home = {
       alt: "Students examine documents around a library table",
       caption: "Library visit, Kolkata",
     },
+    doherty,
   ],
   journal: {
     ...current,

@@ -1,3 +1,4 @@
+import { StaggerContainer } from "@/components/animations/StaggerContainer";
 import { Logo } from "@/components/shared/branding/Logo";
 import { site } from "@/config/site.config";
 import { footer } from "@/config/navigation.config";
@@ -5,12 +6,13 @@ export function Footer() {
   return (
     <footer id="contact">
       <div className="wrap">
-        <div className="columns">
+        <StaggerContainer className="columns">
           <div>
             <Logo />
             <address>
               {site.address}
               <a href={"mailto:" + site.email}>{site.email}</a>
+              <a href={"mailto:" + site.research}>{site.research}</a>
               <a href={"tel:" + site.phone.replaceAll(" ", "")}>{site.phone}</a>
             </address>
           </div>
@@ -24,7 +26,7 @@ export function Footer() {
               ))}
             </div>
           ))}
-        </div>
+        </StaggerContainer>
         <div className="legal line">
           <span>© {site.name}</span>
           <span>{site.registration}</span>

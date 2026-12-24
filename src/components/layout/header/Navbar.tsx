@@ -69,8 +69,11 @@ function NavItems({ close }: { close?: () => void }) {
               {label}
               <ChevronDown size={14} />
             </button>
-            {open === label && (
-              <ul className="panel">
+            <div
+              className={target.length > 6 ? "panel mega" : "panel"}
+              inert={open !== label}
+            >
+              <ul>
                 {target.map(([name, href]) => (
                   <li key={name}>
                     <a
@@ -85,7 +88,7 @@ function NavItems({ close }: { close?: () => void }) {
                   </li>
                 ))}
               </ul>
-            )}
+            </div>
           </div>
         ),
       )}

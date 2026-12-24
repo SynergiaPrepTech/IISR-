@@ -7,6 +7,24 @@ const photo = z.object({
   caption: text,
   alt: text,
 });
+const position = z.string().regex(/^\d{1,3}% \d{1,3}%$/);
+// Everything beyond the photograph is optional, so plain photos remain valid slides.
+const slide = photo.extend({
+  objectPosition: position.optional(),
+  mobileObjectPosition: position.optional(),
+  // Keeps a wider, shorter crop on phones when people sit far apart.
+  mobileWide: z.boolean().optional(),
+  story: z
+    .object({
+      title: text,
+      description: text,
+      cta: z.object({
+        label: text,
+        href: z.union([z.string().regex(/^#[\w-]+$/), url]),
+      }),
+    })
+    .optional(),
+});
 const edition = z.object({ volume: text, issue: text, date: month, url });
 const event = z
   .object({
@@ -48,10 +66,11 @@ export const homeSchema = z.object({
     z.object({ title: text, date: z.union([month, z.iso.date()]), url }),
   ),
   gallery: z.array(photo),
-  slides: z.array(photo).min(1),
+  slides: z.array(slide).min(1),
   about: photo,
   activities: z.array(photo),
 });
 export type Home = z.infer<typeof homeSchema>;
 export type Article = Home["articles"][number];
 export type Photo = Home["gallery"][number];
+export type HeroSlide = Home["slides"][number];

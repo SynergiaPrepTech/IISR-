@@ -1,3 +1,4 @@
+import { StaggerContainer } from "@/components/animations/StaggerContainer";
 import { quick } from "@/config/navigation.config";
 import {
   BookOpen,
@@ -8,8 +9,8 @@ import {
 } from "lucide-react";
 export function QuickAccessSection() {
   return (
-    <div className="quick">
-      <div className="wrap">
+    <div className="quick" id="updates">
+      <StaggerContainer className="wrap">
         {quick.map(([name, url], i) => {
           const Icon = [BookOpen, FilePenLine, LibraryBig, CalendarDays][i];
           return (
@@ -20,7 +21,7 @@ export function QuickAccessSection() {
             </a>
           );
         })}
-      </div>
+      </StaggerContainer>
     </div>
   );
 }

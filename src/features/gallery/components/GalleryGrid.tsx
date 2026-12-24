@@ -1,4 +1,5 @@
 "use client";
+import { StaggerContainer } from "@/components/animations/StaggerContainer";
 import { useRef, useState } from "react";
 import Image from "next/image";
 import { X, ArrowLeft, ArrowRight, Expand } from "lucide-react";
@@ -9,7 +10,7 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
   const move = (delta: number) => set((i) => (i + delta + photos.length) % photos.length);
   const current = photos[index % photos.length];
   return (
-    <div className="photos">
+    <StaggerContainer className="photos">
       {photos.map((photo, i) => (
         <button
           key={photo.src}
@@ -24,11 +25,11 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
               src={photo.src}
               alt={photo.alt}
               fill
-              sizes="(max-width:700px) 45vw, 23vw"
+              sizes="(max-width: 700px) 120vw, 60vw"
             />
             <Expand size={18} />
           </span>
-          {photo.caption}
+          <span className="photo-caption">{photo.caption}</span>
         </button>
       ))}
       <dialog
@@ -65,6 +66,6 @@ export function GalleryGrid({ photos }: { photos: Photo[] }) {
           </button>
         </div>
       </dialog>
-    </div>
+    </StaggerContainer>
   );
 }

@@ -1,3 +1,4 @@
+import { StaggerContainer } from "@/components/animations/StaggerContainer";
 import { formatDate } from "@/utils/formatDate";
 import { Action } from "@/components/shared/CallToAction";
 import { links } from "@/config/site.config";
@@ -10,17 +11,17 @@ export function LatestAnnouncements({ announcements }: Pick<Home, "announcements
         <h2>Latest updates</h2>
         <Action href={links.notices}>All announcements</Action>
       </div>
-      <ul>
+      <StaggerContainer list>
         {announcements.map((n) => (
-          <li key={n.url + n.date}>
+          <div role="listitem" key={n.url + n.date}>
             <a href={n.url}>
               <time dateTime={n.date}>{formatDate(n.date)}</time>
               <span>{n.title}</span>
               <ArrowUpRight size={18} />
             </a>
-          </li>
+          </div>
         ))}
-      </ul>
+      </StaggerContainer>
     </section>
   ) : null;
 }
