@@ -1,0 +1,137 @@
+/* Contact page. Shared structure, type and actions come from homepage.css. */
+.institute {
+  .contact-intro {
+    background: var(--color-ivory);
+  }
+  .contact-intro .split {
+    margin-inline: max(6%, calc((100% - 1380px) / 2)) 0;
+  }
+  .contact-intro h1 {
+    font-size: clamp(2.15rem, 4.4vw, 4.6rem);
+    font-weight: 400;
+    line-height: 1.02;
+    margin-bottom: 24px;
+    padding-bottom: 28px;
+    background: linear-gradient(var(--gold), var(--gold)) left bottom / 88px 2px no-repeat;
+  }
+  .contact-intro p:first-of-type {
+    font: 420 clamp(1.45rem, 2.1vw, 2.3rem) / 1.23 var(--source);
+    letter-spacing: -0.025em;
+  }
+  .contact-intro .action {
+    margin-top: 14px;
+  }
+  .contact-intro img {
+    aspect-ratio: 1.7;
+  }
+
+  .contact-main {
+    grid-template-columns: 1fr 1.5fr;
+    gap: 7%;
+  }
+  .contact-main h2 {
+    font-size: clamp(2rem, 3.25vw, 3.25rem);
+    margin-bottom: 28px;
+  }
+  .contact-info > div {
+    padding-block: 22px;
+    border-top: 1px solid var(--rule);
+  }
+  .contact-info > div:first-child {
+    border-top: 2px solid var(--gold);
+  }
+  .contact-info h3 {
+    font-size: 1.35rem;
+    margin-bottom: 8px;
+  }
+  .contact-info > div > a:not(.action) {
+    display: flex;
+    align-items: center;
+    width: fit-content;
+    min-height: 44px;
+    font-weight: 550;
+    text-decoration: underline;
+    text-decoration-color: var(--gold);
+  }
+
+  .contact-form {
+    display: grid;
+    gap: 22px;
+    border-top: 2px solid var(--gold);
+    padding-top: 26px;
+  }
+  .field label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+  .field label span {
+    font-weight: 400;
+  }
+  .field :is(input, textarea) {
+    display: block;
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    font-size: 1rem;
+    color: var(--text);
+    background: var(--paper);
+    border: 1px solid var(--color-text-muted);
+    border-radius: 3px;
+  }
+  .field textarea {
+    resize: vertical;
+  }
+  .field [aria-invalid="true"] {
+    border: 2px solid var(--color-error);
+    padding: 10px 13px;
+  }
+  .field-error {
+    margin-top: 6px;
+    font-size: 0.9375rem;
+    font-weight: 600;
+    color: var(--color-error);
+  }
+  .form-result,
+  .field :is(input, textarea) {
+    scroll-margin-top: calc(var(--masthead) + 3rem);
+  }
+  .form-result:empty {
+    position: absolute;
+  }
+  .form-result:not(:empty) {
+    padding: 20px 22px;
+    background: var(--color-soft-cream);
+    border: 1px solid var(--gold);
+  }
+  .form-result a {
+    font-weight: 600;
+    text-decoration: underline;
+  }
+  .contact-form [aria-disabled="true"] {
+    cursor: progress;
+    opacity: 0.7;
+  }
+}
+@media (max-width: 860px) {
+  .institute .contact-main {
+    grid-template-columns: 1fr;
+    gap: 48px;
+  }
+}
+@media (max-width: 700px) {
+  .institute {
+    .contact-intro .split {
+      margin: 0;
+      padding-bottom: 0;
+    }
+    .contact-intro .split > div,
+    .contact-intro figcaption {
+      width: 89%;
+      margin-inline: auto;
+    }
+    .contact-intro figcaption {
+      padding-bottom: 24px;
+    }
+  }
+}

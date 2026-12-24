@@ -1,17 +1,17 @@
-import { links, official, site } from "./site.config";
+import { home, links, official, site } from "./site.config";
 export type Item = [string, string];
 export const quick: Item[] = [
-  ["Current Journal", "#journal"],
+  ["Current Journal", "/#journal"],
   ["Author Guidelines", links.guide],
-  ["Research Publications", "#research"],
-  ["Conferences", "#events"],
+  ["Research Publications", "/#research"],
+  ["Conferences", "/#events"],
 ];
 export const navigation: [string, string | Item[]][] = [
-  ["Home", "#top"],
+  ["Home", home],
   [
     "About",
     [
-      ["The institute", "#about"],
+      ["The institute", "/#about"],
       ["Aims & objectives", links.aims],
       ["Governing body", official("governing-body")],
       ["Rules & regulations", official("rules-regulafions")],
@@ -20,7 +20,8 @@ export const navigation: [string, string | Item[]][] = [
   [
     "Research",
     [
-      ["Latest publications", "#research"],
+      ["Think Tank", official("/think-tank")],
+      ["Latest publications", "/#research"],
       ["Plagiarism & academic integrity", official("research")],
       ["Subject coverage", official("journal/subject-coverage")],
     ],
@@ -42,7 +43,7 @@ export const navigation: [string, string | Item[]][] = [
   [
     "Conferences",
     [
-      ["Events", "#events"],
+      ["Events", "/#events"],
       ["World Conference", links.meetings],
       ["Upcoming", official("upcoming")],
       ["Announcements", links.notices],
@@ -57,20 +58,21 @@ export const navigation: [string, string | Item[]][] = [
   [
     "Training",
     [
+      ["Courses", "/"],
       ["Workshops", links.training],
       ["Webinars", official("webinar")],
     ],
   ],
-  ["Activities", "#activities"],
-  ["Gallery", "#gallery"],
-  ["Contact", "#contact"],
+  ["Activities", "/#activities"],
+  ["Gallery", "/#gallery"],
+  ["Contact", "/contact"],
 ];
 export const footer: [string, Item[]][] = [
   [
     "Institute",
     [
-      ["About IISRR", "#about"],
-      ["Community activities", "#activities"],
+      ["About IISRR", "/#about"],
+      ["Community activities", "/#activities"],
       ["Photo gallery", links.gallery],
       ["Conferences", links.meetings],
       ["Training", links.training],

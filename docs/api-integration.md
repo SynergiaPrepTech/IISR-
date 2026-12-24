@@ -27,6 +27,14 @@ The service sorts articles and notices newest first. The view limits articles to
 
 The fetch timeout is six seconds. HTTP errors, invalid JSON, invalid payloads, timeouts and network failures reject the request. The page offers retry and official links without substituting fixtures. Next caches the validated result with a 60-second client stale interval, 300-second background revalidation and 900-second expiry. A prior validated result may remain visible during revalidation.
 
+## Contact form
+
+`/contact` submits through a server action to the Contact Form 7 REST endpoint behind the [official contact page](https://www.iisrr.in/comtact-us/), form 103. `CONTACT_FORM_URL` optionally replaces the endpoint. It is independent of `HOME_DATA_SOURCE`.
+
+The request is a multipart POST with `your-name`, `your-email`, `your-subject`, `your-message` and `_wpcf7_unit_tag`. The [published rules](https://www.iisrr.in/wp-json/contact-form-7/v1/contact-forms/103/feedback/schema) require a name and email, and limit the message to 2000 characters and other fields to 400. This site also requires a message.
+
+The reply is HTTP 200 JSON with a `status`. Only `mail_sent` is reported as sent. `validation_failed` returns `invalid_fields`, shown beside each field. Other statuses are failures. A network error, HTTP error or 15-second timeout is reported as unconfirmed, because the message may have arrived. Nothing is retried automatically, and message contents are never logged. If the form is replaced in WordPress, update its number in `api-endpoints.ts` and the unit tag in `contact.service.ts`.
+
 ## Verification and editorial sources
 
 - [Institute](https://www.iisrr.in/), [contact](https://www.iisrr.in/comtact-us/), [objectives](https://www.iisrr.in/aims-objectives/) and [activities](https://www.iisrr.in/activites/) supply the institutional record. The homepage and [2024 conference brochure](https://www.iisrr.in/mainsite/wp-content/uploads/2024/10/1.-Provisional-Announce-Brochure-IISRR-World-Conference2024-on-Paradism-Shift-in-Academia-Scope-of-AI-Integration.pdf) agree on legacy number 10729. The brochure gives digital SO210729. The journal landing page lists 10730. Confirm before reusing that legacy number.

@@ -5,10 +5,13 @@ export const site = {
   research: "iisrr.research@gmail.com",
   phone: "+91 94330 82740",
   address: "P-14, Regent Estate, Flat 3B, Jadavpur, Kolkata 700092, West Bengal, India",
+  director: "Prof. (Dr.) Asit Kr. Das",
   registration:
     "Registered under the West Bengal Societies Registration Act, 1961 · SO210729 (2013–14)",
   logo: "/images/branding/seal.png",
 };
+/** Full path, so the logo and Home link work from every page. */
+export const home = "/#top";
 export const official = (path: string) => site.url + path + "/";
 export const uploads = site.url + "mainsite/wp-content/uploads/";
 export const links = {

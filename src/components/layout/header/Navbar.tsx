@@ -1,12 +1,14 @@
 "use client";
 import { useRef, useState } from "react";
+import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
-import { links } from "@/config/site.config";
+import { home, links } from "@/config/site.config";
 import { navigation } from "@/config/navigation.config";
 import { Action } from "@/components/shared/CallToAction";
 
 function NavItems({ close }: { close?: () => void }) {
   const [open, set] = useState("");
+  const pathname = usePathname();
   const mouse = useRef(false);
   const nav = useRef<HTMLElement>(null);
   return (
@@ -29,7 +31,11 @@ function NavItems({ close }: { close?: () => void }) {
           <a
             key={label}
             href={target}
-            aria-current={label === "Home" ? "page" : undefined}
+            aria-current={
+              target === pathname || (target === home && pathname === "/")
+                ? "page"
+                : undefined
+            }
             onClick={() => {
               set("");
               close?.();

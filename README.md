@@ -1,8 +1,8 @@
 # IISRR website
 
-This repository contains the public homepage for the [Indian Institute of Social Reform & Research (IISRR)](https://www.iisrr.in/). Visitors can browse the featured journal issue, recent research, announcements, events and photographs from community programmes.
+This repository contains the public homepage and contact page for the [Indian Institute of Social Reform & Research (IISRR)](https://www.iisrr.in/). Visitors can browse the featured journal issue, recent research, announcements, events and photographs from community programmes.
 
-The only implemented page is `/`. Navigation combines links to homepage sections with links to existing IISRR resources, including author guidelines and journal archives. The author dashboard, manuscript submission and status tracking described in [PRODUCT.md](PRODUCT.md) are planned features.
+The implemented pages are `/` and `/contact`. Navigation combines links to homepage sections with links to existing IISRR resources, including author guidelines and journal archives. The author dashboard, manuscript submission and status tracking described in [PRODUCT.md](PRODUCT.md) are planned features.
 
 ## Run locally
 
@@ -44,6 +44,10 @@ The [homepage service](src/features/home/services/home.service.ts) sorts article
 
 If the homepage shows a retry prompt, check the source setting, endpoint and response shape. The API request times out after six seconds. API failures never switch visitors to fixture content. See the [integration guide](docs/api-integration.md) for field definitions, cache timings and editorial sources.
 
+## Contact form
+
+Messages from `/contact` go to the institute's live form on www.iisrr.in, which emails the institute, **including from a development server**. To test sending, set `CONTACT_FORM_URL` in `.env.local` to a local stub and restart Next.js. See the [integration guide](docs/api-integration.md#contact-form).
+
 ## Where to make changes
 
 The frontend uses Next.js 16 App Router, React 19, TypeScript and Tailwind CSS 4. The `@/` import alias resolves to `src/`.
@@ -53,6 +57,7 @@ The frontend uses Next.js 16 App Router, React 19, TypeScript and Tailwind CSS 4
 | Change section order, metadata or structured data | [Homepage](src/app/(public)/page.tsx) |
 | Update contact details, official URLs or menus | [Site configuration](src/config/site.config.ts) and [navigation](src/config/navigation.config.ts) |
 | Edit a homepage section | [Home components](src/features/home/components), [article card](src/features/journal/components/articles/ArticleCard.tsx), [event list](src/features/conferences/components/ConferenceList.tsx) or [gallery](src/features/gallery/components/GalleryGrid.tsx) |
+| Edit the contact page or form | [Contact page](src/app/(public)/contact) and [contact feature](src/features/contact) |
 | Change the masthead, menus or footer | [Layout components](src/components/layout) |
 | Adjust typography, colours or responsive layout | [Local fonts](src/config/fonts.config.ts), [theme tokens](src/styles/theme.css), [global styles](src/app/globals.css) and [homepage styles](src/app/(public)/homepage.css) |
 | Change API request handling | [Environment validation](src/config/env.config.ts), [endpoints](src/constants/api-endpoints.ts) and [HTTP client](src/lib/api-client.ts) |
