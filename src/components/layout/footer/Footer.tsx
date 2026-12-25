@@ -1,5 +1,7 @@
+import { BrandText } from "@/components/shared/branding/BrandText";
 import { StaggerContainer } from "@/components/animations/StaggerContainer";
 import { Logo } from "@/components/shared/branding/Logo";
+import { InstituteName } from "@/components/shared/branding/InstituteName";
 import { site } from "@/config/site.config";
 import { footer } from "@/config/navigation.config";
 export function Footer() {
@@ -21,14 +23,16 @@ export function Footer() {
               <h2>{label}</h2>
               {list.map(([name, url]) => (
                 <a href={url} key={name}>
-                  {name}
+                  <BrandText>{name}</BrandText>
                 </a>
               ))}
             </div>
           ))}
         </StaggerContainer>
         <div className="legal line">
-          <span>© {site.name}</span>
+          <span>
+            © <InstituteName />
+          </span>
           <span>{site.registration}</span>
           <a href="#top">Back to top</a>
         </div>

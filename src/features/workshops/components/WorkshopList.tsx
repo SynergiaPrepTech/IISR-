@@ -1,3 +1,4 @@
+import { BrandText } from "@/components/shared/branding/BrandText";
 import Image from "next/image";
 import { ImageReveal } from "@/components/animations/ImageReveal";
 import { Action } from "@/components/shared/CallToAction";
@@ -28,7 +29,9 @@ export function WorkshopList({
                 {formatDate(e.start)}
                 {e.start !== e.end && " – " + formatDate(e.end)}
               </strong>
-              <h3>{e.title}</h3>
+              <h3>
+                <BrandText>{e.title}</BrandText>
+              </h3>
               <p>
                 {e.location} · Registration{" "}
                 {e.end < today ? "closed" : e.registration.toLowerCase()}

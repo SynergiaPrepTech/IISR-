@@ -1,8 +1,8 @@
 "use client";
+import { BrandText } from "@/components/shared/branding/BrandText";
 import { useRef, useState, type CSSProperties } from "react";
 import Image from "next/image";
 import { Expand } from "lucide-react";
-import { MotionConfig, motion } from "motion/react";
 import { useReveal } from "@/hooks/useReveal";
 import type { GalleryPhoto } from "../types/gallery.types";
 import { groupPhotos, wallSpans } from "../utils/gallery.utils";
@@ -15,27 +15,24 @@ function Tile({
   photo,
   span,
   first,
-  entering,
   onOpen,
 }: {
   photo: GalleryPhoto;
   span: number;
   first: boolean;
-  entering: boolean;
   onOpen: () => void;
 }) {
   const { ref, state } = useReveal<HTMLSpanElement>();
+  // The photograph is uncovered once it has arrived, so the effect is never spent on a blank.
+  const [loaded, setLoaded] = useState(false);
   return (
-    <motion.button
-      layout="position"
-      initial={entering ? { opacity: 0 } : false}
-      animate={{ opacity: 1 }}
+    <button
       className="tile"
       style={{ "--span": span } as CSSProperties}
       aria-label={"Enlarge " + photo.caption}
       onClick={onOpen}
     >
-      <span ref={ref} className="tile-photo" data-reveal={state}>
+      <span ref={ref} className="tile-photo" data-reveal={state} data-loaded={loaded}>
         <span className="image-sheet">
           <Image
             src={photo.src}
@@ -43,12 +40,16 @@ function Tile({
             fill
             sizes={`(max-width: 700px) 89vw, ${Math.round((span / 12) * 88)}vw`}
             preload={first}
+            onLoad={() => setLoaded(true)}
+            onError={() => setLoaded(true)}
           />
         </span>
         <Expand size={18} aria-hidden />
       </span>
-      <span className="photo-caption">{photo.caption}</span>
-    </motion.button>
+      <span className="photo-caption">
+        <BrandText>{photo.caption}</BrandText>
+      </span>
+    </button>
   );
 }
 
@@ -56,16 +57,12 @@ export function GalleryWall({ photos }: { photos: GalleryPhoto[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState(0);
   const [subject, setSubject] = useState(ALL);
-  // Photographs are in place on arrival. They fade in only after a filter is used.
   const [filtered, setFiltered] = useState(false);
   const groups = [{ name: ALL, photos }, ...groupPhotos(photos)];
   const shown = groups.find((group) => group.name === subject)?.photos ?? photos;
   const spans = wallSpans(shown.length);
   return (
-    <MotionConfig
-      reducedMotion="user"
-      transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-    >
+    <>
       {groups.length > 1 && (
         <GalleryFilters
           options={groups.map((group) => ({
@@ -86,11 +83,11 @@ export function GalleryWall({ photos }: { photos: GalleryPhoto[] }) {
       <div className="wall">
         {shown.map((photo, i) => (
           <Tile
-            key={photo.src}
+            // A new subject starts every tile afresh, so each photograph is uncovered again.
+            key={subject + photo.src}
             photo={photo}
             span={spans[i]}
             first={i === 0 && !filtered}
-            entering={filtered}
             onOpen={() => {
               setIndex(i);
               dialog.current?.showModal();
@@ -99,6 +96,6 @@ export function GalleryWall({ photos }: { photos: GalleryPhoto[] }) {
         ))}
       </div>
       <GalleryLightbox photos={shown} index={index} onChange={setIndex} dialog={dialog} />
-    </MotionConfig>
+    </>
   );
 }

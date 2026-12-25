@@ -1,3 +1,4 @@
+import { BrandText } from "@/components/shared/branding/BrandText";
 import { Action } from "@/components/shared/CallToAction";
 import type { HeroSlide } from "../types/home.types";
 export function HeroContent({
@@ -21,13 +22,21 @@ export function HeroContent({
       data-active={active}
     >
       <div>
-        <h2>{story?.title ?? slide.caption}</h2>
-        {story && <p>{story.description}</p>}
+        <h2>
+          <BrandText>{story?.title ?? slide.caption}</BrandText>
+        </h2>
+        {story && (
+          <p>
+            <BrandText>{story.description}</BrandText>
+          </p>
+        )}
       </div>
       {story && (
         <div className="hero-detail">
           <Action variant="solid" href={story.cta.href}>
-            {story.cta.label}
+            <span>
+              <BrandText>{story.cta.label}</BrandText>
+            </span>
           </Action>
         </div>
       )}

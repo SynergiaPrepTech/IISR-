@@ -1,3 +1,4 @@
+import { BrandText } from "@/components/shared/branding/BrandText";
 import Image from "next/image";
 import { Action } from "@/components/shared/CallToAction";
 import { formatDate } from "@/utils/formatDate";
@@ -9,11 +10,15 @@ export function FeaturedJournal({ journal: j }: Pick<Home, "journal">) {
       {j ? (
         <div className="wrap space split">
           <div>
-            <h2>{j.name}</h2>
+            <h2>
+              <BrandText>{j.name}</BrandText>
+            </h2>
             <strong>
               Volume {j.volume} · Issue {j.issue} · {formatDate(j.date)}
             </strong>
-            <p>{j.description}</p>
+            <p>
+              <BrandText>{j.description}</BrandText>
+            </p>
             <small>
               Online ISSN {j.online} · Print ISSN {j.print}
             </small>
@@ -27,7 +32,9 @@ export function FeaturedJournal({ journal: j }: Pick<Home, "journal">) {
           </div>
           {j.cover && (
             <figure>
-              <figcaption>{j.cover.caption}</figcaption>
+              <figcaption>
+                <BrandText>{j.cover.caption}</BrandText>
+              </figcaption>
               <Image src={j.cover.src} width={360} height={520} alt={j.cover.alt} />
             </figure>
           )}

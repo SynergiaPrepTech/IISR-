@@ -1,3 +1,5 @@
+import { BrandText } from "@/components/shared/branding/BrandText";
+import { ShortName } from "@/components/shared/branding/InstituteName";
 import { StaggerContainer } from "@/components/animations/StaggerContainer";
 import Image from "next/image";
 import { ImageReveal } from "@/components/animations/ImageReveal";
@@ -14,7 +16,8 @@ export function CommunitySection({ activities }: Pick<Home, "activities">) {
         </div>
         <p>
           From low-cost teaching aids for science teachers to environmental awareness
-          programmes for students, IISRR connects classroom learning with local concerns.
+          programmes for students, <ShortName /> connects classroom learning with local
+          concerns.
         </p>
         <StaggerContainer className="stories">
           {activities.map((a) => (
@@ -28,7 +31,9 @@ export function CommunitySection({ activities }: Pick<Home, "activities">) {
                   sizes="(max-width: 700px) 160vw, 90vw"
                 />
               </ImageReveal>
-              <figcaption>{a.caption}</figcaption>
+              <figcaption>
+                <BrandText>{a.caption}</BrandText>
+              </figcaption>
             </figure>
           ))}
         </StaggerContainer>

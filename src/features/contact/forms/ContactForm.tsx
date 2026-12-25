@@ -1,4 +1,5 @@
 "use client";
+import { ShortName } from "@/components/shared/branding/InstituteName";
 import { useActionState, useEffect, useRef, useState } from "react";
 import { Send } from "lucide-react";
 import { site } from "@/config/site.config";
@@ -96,7 +97,9 @@ export function ContactForm() {
         {status === "sent" && (
           <>
             <h3>Your message has been sent</h3>
-            <p>Thank you for writing to IISRR.</p>
+            <p>
+              Thank you for writing to <ShortName />.
+            </p>
           </>
         )}
         {status === "unavailable" && (

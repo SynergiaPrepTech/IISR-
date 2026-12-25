@@ -1,7 +1,7 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Loader } from "@/components/feedback/Loader";
-import { site } from "@/config/site.config";
+import { InstituteName } from "@/components/shared/branding/InstituteName";
 const work = ["Research", "Publishing", "Education", "Social reform"];
 // Runs before first paint, so a return visit in the same tab goes straight to the page.
 const skipWhenSeen = `try{if(sessionStorage.getItem("iisrr-opened"))document.getElementById("opening").hidden=true;sessionStorage.setItem("iisrr-opened","1")}catch{}`;
@@ -36,7 +36,9 @@ export function PageTransition() {
         suppressHydrationWarning
       >
         <Loader />
-        <p className="opening-name">{site.name}</p>
+        <p className="opening-name">
+          <InstituteName />
+        </p>
         <ul>
           {work.map((item) => (
             <li key={item}>{item}</li>

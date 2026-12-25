@@ -1,4 +1,5 @@
 "use client";
+import { BrandText } from "@/components/shared/branding/BrandText";
 import { StaggerContainer } from "@/components/animations/StaggerContainer";
 import { useRef, useState } from "react";
 import Image from "next/image";
@@ -28,7 +29,9 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
             />
             <Expand size={18} />
           </span>
-          <span className="photo-caption">{photo.caption}</span>
+          <span className="photo-caption">
+            <BrandText>{photo.caption}</BrandText>
+          </span>
         </button>
       ))}
       <GalleryLightbox photos={photos} index={index} onChange={set} dialog={dialog} />

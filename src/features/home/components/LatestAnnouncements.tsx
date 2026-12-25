@@ -1,3 +1,4 @@
+import { BrandText } from "@/components/shared/branding/BrandText";
 import { StaggerContainer } from "@/components/animations/StaggerContainer";
 import { formatDate } from "@/utils/formatDate";
 import { Action } from "@/components/shared/CallToAction";
@@ -16,7 +17,9 @@ export function LatestAnnouncements({ announcements }: Pick<Home, "announcements
           <div role="listitem" key={n.url + n.date}>
             <a href={n.url}>
               <time dateTime={n.date}>{formatDate(n.date)}</time>
-              <span>{n.title}</span>
+              <span>
+                <BrandText>{n.title}</BrandText>
+              </span>
               <ArrowUpRight size={18} />
             </a>
           </div>

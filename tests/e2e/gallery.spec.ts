@@ -42,3 +42,34 @@ test("homepage leads to the gallery, which filters and enlarges photographs", as
   ).toBeLessThanOrEqual(0);
   expect(errors).toEqual([]);
 });
+test("every photograph is uncovered, on arrival and for each filter", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  // Counts the photographs whose uncovering has played after they loaded.
+  await page.addInitScript(() => {
+    document.addEventListener("animationstart", (e) => {
+      if (e.animationName === "uncover") {
+        (e.target as HTMLElement).dataset.uncovered = "true";
+      }
+    });
+  });
+  await page.goto("/gallery");
+  const tiles = page.locator(".tile");
+  await expect(tiles.first()).toBeVisible();
+  const expectAllUncovered = async () => {
+    for (const tile of await tiles.all()) {
+      await tile.scrollIntoViewIfNeeded();
+      const sheet = tile.locator(".image-sheet");
+      await expect(sheet).toHaveAttribute("data-uncovered", "true");
+      await expect(sheet).toHaveCSS("clip-path", "inset(0px)");
+    }
+  };
+  await expectAllUncovered();
+  const filters = page.locator(".gallery-filters button");
+  for (const filter of (await filters.all()).reverse()) {
+    await filter.click();
+    await expect(filter).toHaveAttribute("aria-pressed", "true");
+    await expectAllUncovered();
+  }
+});

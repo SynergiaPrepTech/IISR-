@@ -1,4 +1,5 @@
 "use client";
+import { BrandText } from "@/components/shared/branding/BrandText";
 import type { RefObject } from "react";
 import Image from "next/image";
 import { X, ArrowLeft, ArrowRight } from "lucide-react";
@@ -46,7 +47,7 @@ export function GalleryLightbox({
           <ArrowLeft />
         </button>
         <span aria-live="polite">
-          {position + 1} / {photos.length} · {current.caption}
+          {position + 1} / {photos.length} · <BrandText>{current.caption}</BrandText>
         </span>
         <button aria-label="Next image" onClick={() => move(1)}>
           <ArrowRight />

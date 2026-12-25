@@ -1,3 +1,4 @@
+import { BrandText } from "@/components/shared/branding/BrandText";
 import { links } from "@/config/site.config";
 import type { Home } from "@/features/home/types/home.types";
 import { formatDate } from "@/utils/formatDate";
@@ -30,7 +31,9 @@ function EventRow({ event: e, today }: { event: Event; today: string }) {
         </time>
       </p>
       <div>
-        <h3>{e.title}</h3>
+        <h3>
+          <BrandText>{e.title}</BrandText>
+        </h3>
         <p>
           {e.category} · {e.location}
         </p>

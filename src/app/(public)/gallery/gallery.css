@@ -82,6 +82,7 @@
     position: relative;
     width: 100%;
     height: clamp(230px, 31vw, 480px);
+    background: var(--color-soft-cream);
   }
   .image-sheet {
     display: block;
@@ -90,7 +91,6 @@
     position: absolute;
     inset: 0;
     overflow: hidden;
-    background: var(--color-soft-cream);
   }
   .tile-photo img {
     object-fit: cover;
@@ -160,5 +160,32 @@
     .tile-photo {
       height: 62vw;
     }
+  }
+}
+
+/* Every photograph is uncovered like a sheet being drawn back, wherever it sits on the page. */
+@media screen and (prefers-reduced-motion: no-preference) {
+  .institute {
+    .tile-photo .image-sheet {
+      transition: none;
+      animation: uncover 0.95s var(--ease) backwards;
+    }
+    /* Held until the photograph arrives, but never for good if it is slow or scripts fail. */
+    .tile-photo[data-loaded="false"] .image-sheet {
+      animation: uncover-late 0.95s 4s var(--ease) backwards;
+    }
+    .tile-photo[data-reveal="waiting"] .image-sheet {
+      animation: none;
+    }
+  }
+}
+@keyframes uncover {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+}
+@keyframes uncover-late {
+  from {
+    clip-path: inset(0 0 100% 0);
   }
 }

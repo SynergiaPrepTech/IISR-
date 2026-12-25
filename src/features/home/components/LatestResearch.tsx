@@ -1,3 +1,4 @@
+import { BrandText } from "@/components/shared/branding/BrandText";
 import Image from "next/image";
 import { ImageReveal } from "@/components/animations/ImageReveal";
 import { ArticleCard } from "@/features/journal/components/articles/ArticleCard";
@@ -26,7 +27,9 @@ export function LatestResearch({
               sizes="(max-width: 700px) 160vw, 90vw"
             />
           </ImageReveal>
-          <figcaption>{photo.caption}</figcaption>
+          <figcaption>
+            <BrandText>{photo.caption}</BrandText>
+          </figcaption>
         </figure>
       )}
       {articles.length ? (
