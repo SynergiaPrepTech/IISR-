@@ -18,7 +18,6 @@ export const links = {
   guide: official("journal/guidelines-for-author"),
   archive: official("previous-issues"),
   aims: official("aims-objectives"),
-  gallery: official("photo-gallery"),
   meetings: official("conference"),
   training: official("training-workshop"),
   notices: official("announcement"),

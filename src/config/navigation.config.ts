@@ -64,7 +64,7 @@ export const navigation: [string, string | Item[]][] = [
     ],
   ],
   ["Activities", "/#activities"],
-  ["Gallery", "/#gallery"],
+  ["Gallery", "/gallery"],
   ["Contact", "/contact"],
 ];
 export const footer: [string, Item[]][] = [
@@ -73,7 +73,7 @@ export const footer: [string, Item[]][] = [
     [
       ["About IISRR", "/#about"],
       ["Community activities", "/#activities"],
-      ["Photo gallery", links.gallery],
+      ["Photo gallery", "/gallery"],
       ["Conferences", links.meetings],
       ["Training", links.training],
     ],

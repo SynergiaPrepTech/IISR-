@@ -1,21 +1,21 @@
 import { z } from "zod";
-import { officialContactForm } from "@/constants/api-endpoints";
-export function homeEnvironment() {
+const address = z.url({ protocol: /^https?$/ });
+const trim = (value: string) => value.replace(/\/+$/, "");
+/** One switch and one base URL serve every feature. */
+export function apiEnvironment() {
   const source = z
     .enum(["api", "mock"])
     .default("mock")
-    .parse(process.env.HOME_DATA_SOURCE);
+    .parse(process.env.HOME_DATA_SOURCE || undefined);
   return {
     source,
-    base:
-      source === "api"
-        ? z.httpUrl().parse(process.env.API_BASE_URL).replace(/\/+$/, "")
-        : "",
+    base: source === "api" ? trim(address.parse(process.env.API_BASE_URL)) : "",
   };
 }
-/** Submissions go to the institute's live form unless another endpoint is configured. */
-export function contactEndpoint() {
-  return z
-    .url({ protocol: /^https?$/ })
-    .parse(process.env.CONTACT_FORM_URL || officialContactForm);
+/** Where the backend serves photographs, or null when no backend is configured. */
+export function mediaBase() {
+  if (process.env.MEDIA_BASE_URL) return trim(address.parse(process.env.MEDIA_BASE_URL));
+  if (process.env.API_BASE_URL)
+    return new URL(address.parse(process.env.API_BASE_URL)).origin;
+  return null;
 }

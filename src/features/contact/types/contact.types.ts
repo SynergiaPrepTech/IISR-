@@ -5,7 +5,7 @@ export type ContactField = keyof ContactMessage;
 export type ContactErrors = Partial<Record<ContactField, string>>;
 export type ContactState = {
   /** Unconfirmed means the connection failed, so the message may have arrived. */
-  status: "idle" | "sent" | "invalid" | "failed" | "unconfirmed";
+  status: "idle" | "sent" | "invalid" | "failed" | "unconfirmed" | "unavailable";
   errors: ContactErrors;
   values: ContactMessage;
 };

@@ -84,7 +84,7 @@ async function Content() {
         <CommunitySection activities={activities} />
       </FadeUp>
       <FadeUp>
-        <GalleryPreview gallery={data.gallery} />
+        <GalleryPreview />
       </FadeUp>
       <FadeUp>
         <CollaborationSection />

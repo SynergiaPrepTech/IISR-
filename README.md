@@ -1,8 +1,8 @@
 # IISRR website
 
-This repository contains the public homepage and contact page for the [Indian Institute of Social Reform & Research (IISRR)](https://www.iisrr.in/). Visitors can browse the featured journal issue, recent research, announcements, events and photographs from community programmes.
+This repository contains the public homepage, photo gallery and contact page for the [Indian Institute of Social Reform & Research (IISRR)](https://www.iisrr.in/). Visitors can browse the featured journal issue, recent research, announcements, events and photographs from community programmes.
 
-The implemented pages are `/` and `/contact`. Navigation combines links to homepage sections with links to existing IISRR resources, including author guidelines and journal archives. The author dashboard, manuscript submission and status tracking described in [PRODUCT.md](PRODUCT.md) are planned features.
+The implemented pages are `/`, `/gallery` and `/contact`. Navigation combines links to homepage sections with links to existing IISRR resources, including author guidelines and journal archives. The author dashboard, manuscript submission and status tracking described in [PRODUCT.md](PRODUCT.md) are planned features.
 
 ## Run locally
 
@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-Open [localhost:3000](http://localhost:3000). A fresh checkout uses local content and bundled images and fonts. You can run the homepage without a backend or an environment file.
+Open [localhost:3000](http://localhost:3000). A fresh checkout uses local content and bundled images and fonts. You can run the site without an environment file.
 
 To preview a production build, stop the development server and run
 
@@ -22,14 +22,15 @@ npm run build
 npm start
 ```
 
-## Choose the homepage data source
+## Choose the data source
 
-The server reads two settings. To override the defaults, copy [.env.example](.env.example) to `.env.local` if that file does not already exist. Restart Next.js after changing the values. Keep local settings out of Git.
+These settings apply to the whole site. The server reads two, plus an optional media address. To override the defaults, copy [.env.example](.env.example) to `.env.local` if that file does not already exist. Restart Next.js after changing the values. Keep local settings out of Git.
 
 | Variable | Behaviour |
 | --- | --- |
 | `HOME_DATA_SOURCE` | Defaults to `mock`, which loads the [local fixture](src/features/home/data/home.data.ts). Set to `api` to fetch content from a backend. Other values fail validation. |
 | `API_BASE_URL` | Required in API mode. Include the API version prefix and omit the final `/homepage` path. |
+| `MEDIA_BASE_URL` | Optional. Where the backend serves uploaded photographs. Defaults to the origin of `API_BASE_URL`. |
 
 For example, to connect to a local backend, use
 
@@ -38,15 +39,15 @@ HOME_DATA_SOURCE=api
 API_BASE_URL=http://localhost:5000/api/v1
 ```
 
-With these settings, the server sends `GET http://localhost:5000/api/v1/homepage` and expects a JSON object with a top-level `data` field. Both modes validate the content against the same [Zod schema](src/features/home/types/home.types.ts). Photo paths must point to files shipped under [public/images](public/images).
+With these settings, the server sends `GET http://localhost:5000/api/v1/homepage` and expects a JSON object with a top-level `data` field. Both modes validate the content against the same [Zod schema](src/features/home/types/home.types.ts). Photographs are bundled files under [public/images](public/images) or uploads served by the backend.
 
 The [homepage service](src/features/home/services/home.service.ts) sorts articles and announcements newest first. Next.js caches validated content and begins background revalidation after five minutes, so edits may take time to appear. Event listings use the request date in the Asia/Kolkata time zone.
 
 If the homepage shows a retry prompt, check the source setting, endpoint and response shape. The API request times out after six seconds. API failures never switch visitors to fixture content. See the [integration guide](docs/api-integration.md) for field definitions, cache timings and editorial sources.
 
-## Contact form
+## Photo gallery and contact form
 
-Messages from `/contact` go to the institute's live form on www.iisrr.in, which emails the institute, **including from a development server**. To test sending, set `CONTACT_FORM_URL` in `.env.local` to a local stub and restart Next.js. See the [integration guide](docs/api-integration.md#contact-form).
+Both use the same settings as the homepage. In mock mode `/gallery` shows bundled photographs, and the contact form asks visitors to send an email instead because nothing can be delivered. The [integration guide](docs/api-integration.md) is the full contract for the separate backend repository.
 
 ## Where to make changes
 

@@ -42,6 +42,8 @@ export default defineConfig({
   webServer: {
     command: "npm run dev",
     url: "http://localhost:3000",
+    // The tests expect the bundled content, whatever .env.local says.
+    env: { HOME_DATA_SOURCE: "mock" },
     reuseExistingServer: !process.env.CI,
     timeout: 120000,
   },

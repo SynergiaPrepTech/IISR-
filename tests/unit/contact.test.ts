@@ -1,6 +1,5 @@
 import { afterEach, beforeEach, expect, test, vi } from "vitest";
 import { sendMessage } from "@/features/contact/services/contact.service";
-import { officialContactForm } from "@/constants/api-endpoints";
 
 const values = {
   name: " A Reader ",
@@ -9,7 +8,8 @@ const values = {
   message: "Hello\r\nIISRR",
 };
 beforeEach(() => {
-  vi.stubEnv("CONTACT_FORM_URL", "");
+  vi.stubEnv("HOME_DATA_SOURCE", "api");
+  vi.stubEnv("API_BASE_URL", "http://localhost:5000/api/v1/");
   vi.spyOn(console, "error").mockImplementation(() => {});
 });
 afterEach(() => {
@@ -21,31 +21,34 @@ function reply(response: Response) {
   vi.stubGlobal("fetch", fetch);
   return fetch;
 }
-test("posts the institute form's own fields and clears the message once sent", async () => {
-  const fetch = reply(Response.json({ status: "mail_sent", message: "Thanks" }));
+test("posts JSON to the backend and clears the message once stored", async () => {
+  const fetch = reply(Response.json({ data: { id: "m1" } }, { status: 201 }));
   expect(await sendMessage(values)).toMatchObject({
     status: "sent",
     values: { message: "" },
   });
   const [url, init] = fetch.mock.calls[0];
-  expect(url).toBe(officialContactForm);
+  expect(url).toBe("http://localhost:5000/api/v1/contact");
   expect(init.method).toBe("POST");
-  expect(Object.fromEntries(init.body)).toEqual({
-    _wpcf7_unit_tag: "wpcf7-f103-p21-o1",
-    "your-name": "A Reader",
-    "your-email": "reader@example.org",
-    "your-subject": "",
-    "your-message": "Hello\nIISRR",
+  expect(init.headers).toEqual({
+    Accept: "application/json",
+    "Content-Type": "application/json",
+  });
+  expect(JSON.parse(init.body)).toEqual({
+    name: "A Reader",
+    email: "reader@example.org",
+    subject: "",
+    message: "Hello\nIISRR",
   });
 });
-test("honours a configured endpoint", async () => {
-  vi.stubEnv("CONTACT_FORM_URL", "http://localhost:5001/feedback");
-  const fetch = reply(Response.json({ status: "mail_sent" }));
-  await sendMessage(values);
-  expect(fetch.mock.calls[0][0]).toBe("http://localhost:5001/feedback");
+test("without a backend nothing is sent or reported as sent", async () => {
+  vi.stubEnv("HOME_DATA_SOURCE", "mock");
+  const fetch = reply(Response.json({ data: { id: 1 } }));
+  expect(await sendMessage(values)).toMatchObject({ status: "unavailable", values });
+  expect(fetch).not.toHaveBeenCalled();
 });
 test("invalid input is never forwarded", async () => {
-  const fetch = reply(Response.json({ status: "mail_sent" }));
+  const fetch = reply(Response.json({ data: { id: 1 } }));
   const state = await sendMessage({
     name: " ",
     email: "nope",
@@ -56,26 +59,30 @@ test("invalid input is never forwarded", async () => {
   expect(Object.keys(state.errors)).toEqual(["name", "email", "message"]);
   expect(fetch).not.toHaveBeenCalled();
 });
-test("maps errors returned by the form to their fields", async () => {
+test("shows the backend's field errors", async () => {
   reply(
-    Response.json({
-      status: "validation_failed",
-      invalid_fields: [{ field: "your-email", message: "Email address seems invalid." }],
-    }),
+    Response.json(
+      {
+        error: { message: "Invalid", fields: { email: "Address rejected.", other: "x" } },
+      },
+      { status: 422 },
+    ),
   );
   expect(await sendMessage(values)).toEqual({
     status: "invalid",
-    errors: { email: "Email address seems invalid." },
+    errors: { email: "Address rejected." },
     values,
   });
 });
-test("only a confirmed email counts as sent, and failures keep the message", async () => {
-  for (const status of ["mail_failed", "spam", "aborted"]) {
-    reply(Response.json({ status }));
+test("only a stored message counts as sent, and failures keep the message", async () => {
+  for (const status of [400, 422, 429]) {
+    reply(Response.json({ error: { message: "No" } }, { status }));
     expect(await sendMessage(values)).toMatchObject({ status: "failed", values });
   }
-  reply(new Response(null, { status: 503 }));
-  expect(await sendMessage(values)).toMatchObject({ status: "unconfirmed", values });
+  for (const response of [new Response(null, { status: 503 }), Response.json({})]) {
+    reply(response);
+    expect(await sendMessage(values)).toMatchObject({ status: "unconfirmed", values });
+  }
   reply(new Response()).mockRejectedValue(new DOMException("slow", "TimeoutError"));
   expect(await sendMessage(values)).toMatchObject({ status: "unconfirmed", values });
 });

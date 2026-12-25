@@ -1,15 +1,30 @@
+import { Suspense } from "react";
 import { GalleryGrid } from "@/features/gallery/components/GalleryGrid";
+import {
+  GalleryLoading,
+  GalleryUnavailable,
+} from "@/features/gallery/components/GalleryStatus";
+import { getGalleryPhotos } from "@/features/gallery/services/gallery.service";
 import { Action } from "@/components/shared/CallToAction";
-import { links } from "@/config/site.config";
-import type { Home } from "../types/home.types";
-export function GalleryPreview({ gallery }: Pick<Home, "gallery">) {
+const RECENT = 8;
+async function RecentPhotos() {
+  const photos = await getGalleryPhotos(RECENT);
+  return photos?.length ? (
+    <GalleryGrid photos={photos} />
+  ) : (
+    <GalleryUnavailable empty={photos !== null} />
+  );
+}
+export function GalleryPreview() {
   return (
     <section id="gallery" className="wrap space gallery">
       <div className="line heading">
         <h2>Photo gallery</h2>
-        <Action href={links.gallery}>Full gallery</Action>
+        <Action href="/gallery">Full gallery</Action>
       </div>
-      {gallery.length > 0 && <GalleryGrid photos={gallery} />}
+      <Suspense fallback={<GalleryLoading />}>
+        <RecentPhotos />
+      </Suspense>
     </section>
   );
 }

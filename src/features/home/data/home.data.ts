@@ -7,11 +7,6 @@ const current = {
   date: "2026-06",
   url: official("iisrr-ijr-vol-12-issue-i-june-2026"),
 };
-const talk = {
-  src: "/images/workshops/017.jpg",
-  alt: "A student addresses a packed hall at the Asiatic Society",
-  caption: "Students’ Incubation Workshop, Kolkata",
-};
 const warren = {
   src: "/images/activities/1.webp",
   alt: "Dr. Robin Warren seated between a fellow delegate and Dr. Asit Kr. Das in a conference hall",
@@ -33,11 +28,6 @@ const dance = {
   src: "/images/activities/5.webp",
   alt: "Students practise dance outdoors beneath the trees",
   caption: "Cultural workshop at Royal Chhow Academy, Purulia",
-};
-const museum = {
-  src: "/images/workshops/028.jpg",
-  alt: "Students gather around display cases during a guided visit",
-  caption: "Museum visit at the Asiatic Society, Kolkata",
 };
 const lesson = {
   src: "/images/activities/3.webp",
@@ -121,28 +111,6 @@ export const homeData: Home = {
   ],
   about: hall,
   activities: [dance, lesson, survey],
-  gallery: [
-    warren,
-    talk,
-    {
-      src: workshop.src,
-      alt: "Participants at the opening ceremony",
-      caption: "Workshop opening, Kolkata",
-    },
-    museum,
-    delegates,
-    {
-      src: "/images/gallery/harbour.jpg",
-      alt: "Fishing boats and workers on the shore",
-      caption: "Survey of fishing communities, Rameswaram",
-    },
-    {
-      src: "/images/workshops/030.jpg",
-      alt: "Students examine documents around a library table",
-      caption: "Library visit, Kolkata",
-    },
-    doherty,
-  ],
   journal: {
     ...current,
     name: "IISRR International Journal of Research",

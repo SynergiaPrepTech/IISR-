@@ -99,6 +99,15 @@ export function ContactForm() {
             <p>Thank you for writing to IISRR.</p>
           </>
         )}
+        {status === "unavailable" && (
+          <>
+            <h3>Messages can’t be sent from this page yet</h3>
+            <p>
+              Your words are still below. Please email them to{" "}
+              <a href={"mailto:" + site.email}>{site.email}</a>.
+            </p>
+          </>
+        )}
         {(status === "failed" || status === "unconfirmed") && (
           <>
             <h3>

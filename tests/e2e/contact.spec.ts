@@ -1,5 +1,4 @@
 import { test, expect } from "@playwright/test";
-// Never submit a valid message here: the default endpoint emails the institute.
 test("contact page validates before sending and links back to the homepage", async ({
   page,
 }) => {
@@ -44,8 +43,8 @@ test("contact page validates before sending and links back to the homepage", asy
     "aria-current",
     "page",
   );
-  await nav.getByRole("link", { name: "Gallery", exact: true }).click();
-  await expect(page).toHaveURL(/\/#gallery$/);
-  await expect(page.locator("#gallery")).toBeInViewport();
+  await nav.getByRole("link", { name: "Activities", exact: true }).click();
+  await expect(page).toHaveURL(/\/#activities$/);
+  await expect(page.locator("#activities")).toBeInViewport();
   expect(errors).toEqual([]);
 });

@@ -1,4 +1,6 @@
-export const endpoints = { homepage: "/homepage" };
-/** The institute's Contact Form 7 form, as published on its official contact page. */
-export const officialContactForm =
-  "https://www.iisrr.in/wp-json/contact-form-7/v1/contact-forms/103/feedback";
+/** Paths on the IISRR backend, relative to API_BASE_URL. See docs/api-integration.md. */
+export const endpoints = {
+  homepage: "/homepage",
+  gallery: "/gallery",
+  contact: "/contact",
+};
