@@ -1,7 +1,8 @@
 "use client";
 import { useEffect, useRef, useState } from "react";
 import { Loader } from "@/components/feedback/Loader";
-import { site } from "@/config/site.config";
+import { title } from "@/components/shared/styles";
+import { InstituteName } from "@/components/shared/branding/InstituteName";
 const work = ["Research", "Publishing", "Education", "Social reform"];
 // Runs before first paint, so a return visit in the same tab goes straight to the page.
 const skipWhenSeen = `try{if(sessionStorage.getItem("iisrr-opened"))document.getElementById("opening").hidden=true;sessionStorage.setItem("iisrr-opened","1")}catch{}`;
@@ -31,15 +32,25 @@ export function PageTransition() {
       <div
         ref={opening}
         id="opening"
-        className="opening"
+        className="animate-opening-lift border-institute-primary bg-warm-cream pointer-events-none fixed inset-0 z-30 grid place-content-center justify-items-center gap-[22px] border-b-4 p-6 text-center motion-reduce:hidden"
         aria-hidden
         suppressHydrationWarning
       >
         <Loader />
-        <p className="opening-name">{site.name}</p>
-        <ul>
-          {work.map((item) => (
-            <li key={item}>{item}</li>
+        <p
+          className={`${title} animate-rise-in text-title text-text-primary max-w-[64ch]`}
+        >
+          <InstituteName />
+        </p>
+        <ul className="flex flex-wrap justify-center gap-x-[26px] gap-y-1 text-[0.9375rem] font-semibold">
+          {work.map((item, i) => (
+            <li
+              key={item}
+              className="animate-opening-item bg-[linear-gradient(var(--color-institute-primary),var(--color-institute-primary))] bg-size-[100%_2px] bg-bottom-left bg-no-repeat pb-1"
+              style={{ animationDelay: `${0.45 + i * 0.25}s` }}
+            >
+              {item}
+            </li>
           ))}
         </ul>
       </div>

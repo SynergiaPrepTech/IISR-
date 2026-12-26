@@ -1,11 +1,11 @@
 import { cacheLife } from "next/cache";
-import { homeEnvironment } from "@/config/env.config";
+import { apiEnvironment } from "@/config/env.config";
 import { endpoints } from "@/constants/api-endpoints";
 import { requestData } from "@/lib/api-client";
 import { homeSchema, type Home } from "../types/home.types";
 
 export async function loadHome(): Promise<Home> {
-  const { source, base } = homeEnvironment();
+  const { source, base } = apiEnvironment();
   const data =
     source === "mock"
       ? homeSchema.parse((await import("../data/home.data")).homeData)

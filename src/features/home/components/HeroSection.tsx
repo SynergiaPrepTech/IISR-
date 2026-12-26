@@ -2,6 +2,7 @@
 import { useCallback, useEffect, useRef, useState, type CSSProperties } from "react";
 import { useMediaQuery } from "@/hooks/useMediaQuery";
 import { ArrowDown, ArrowLeft, ArrowRight, Pause, Play } from "lucide-react";
+import { button, quietLink, wrap } from "@/components/shared/styles";
 import { site } from "@/config/site.config";
 import type { Home } from "../types/home.types";
 import { HeroBackground } from "./HeroBackground";
@@ -11,6 +12,25 @@ const SLIDE_MS = 6000;
 const TRANSITION_MS = 1000;
 const SWIPE_PX = 48;
 const pad = (n: number) => String(n).padStart(2, "0");
+
+const hero = [
+  "relative isolate grid min-h-[calc(100svh-var(--bar)-var(--masthead))] touch-pan-y touch-pinch-zoom overflow-hidden bg-text-primary text-surface",
+  "[--focus-gap:var(--color-text-primary)] [--focus-ring:var(--color-primary-light)]",
+  "[--photo-width:min(100vw,max(1680px,80vw))]",
+  "[--photo-height:clamp(calc(var(--photo-width)/2.8),calc(100%-7.5rem),calc(var(--photo-width)/2.3))]",
+  "max-laptop:[--photo-height:clamp(calc(var(--photo-width)/2.8),calc(100%-13rem),calc(var(--photo-width)/0.85))]",
+  "short-phone:[--photo-height:max(calc(var(--photo-width)/2.8),calc(100%-15rem))]",
+  "scroll-driven:[view-timeline:--hero_block]",
+].join(" ");
+/* A charcoal fade that keeps the words legible over any photograph. */
+const scrim = [
+  "after:absolute after:inset-0 after:z-2",
+  "after:bg-[linear-gradient(to_top,rgb(from_var(--color-text-primary)_r_g_b/92%)_6rem,rgb(from_var(--color-text-primary)_r_g_b/62%)_10rem,rgb(from_var(--color-text-primary)_r_g_b/0%)_15rem)]",
+  "max-laptop:after:bg-[linear-gradient(to_top,rgb(from_var(--color-text-primary)_r_g_b/92%)_9rem,rgb(from_var(--color-text-primary)_r_g_b/62%)_13rem,rgb(from_var(--color-text-primary)_r_g_b/0%)_18rem)]",
+  "landscape-phone:after:bg-[linear-gradient(to_top,rgb(from_var(--color-text-primary)_r_g_b/92%)_6rem,rgb(from_var(--color-text-primary)_r_g_b/60%)_9rem,rgb(from_var(--color-text-primary)_r_g_b/0%)_13rem)]",
+  "short-phone:after:bg-[linear-gradient(to_top,rgb(from_var(--color-text-primary)_r_g_b/92%)_14rem,rgb(from_var(--color-text-primary)_r_g_b/0%)_19rem)]",
+].join(" ");
+const control = `${button} grid rounded-[3px] border border-surface/60 hover:border-institute-primary hover:bg-institute-primary hover:text-text-primary`;
 
 export function HeroSection({ slides }: Pick<Home, "slides">) {
   const count = slides.length;
@@ -87,7 +107,7 @@ export function HeroSection({ slides }: Pick<Home, "slides">) {
   return (
     <section
       ref={section}
-      className="hero"
+      className={`hero ${hero}`}
       aria-roledescription="carousel"
       aria-label="IISRR highlights"
       style={{ "--slide-ms": `${SLIDE_MS}ms` } as CSSProperties}
@@ -126,7 +146,9 @@ export function HeroSection({ slides }: Pick<Home, "slides">) {
       }}
     >
       <h1 className="sr-only">{site.name}</h1>
-      <div className="hero-photos">
+      <div
+        className={`absolute inset-0 -z-1 ${scrim} scroll-driven:animate-hero-leave scroll-driven:[animation-range:exit_0%_exit_100%] scroll-driven:[animation-timeline:--hero]`}
+      >
         {slides.map((slide, i) => {
           // Only the slides in play are requested. The next one waits for the current one.
           const needed =
@@ -146,8 +168,10 @@ export function HeroSection({ slides }: Pick<Home, "slides">) {
           ) : null;
         })}
       </div>
-      <div className="wrap hero-copy">
-        <div className="hero-stories">
+      <div
+        className={`${wrap} max-laptop:pt-[clamp(7rem,min(34vw,18svh),20rem)] max-phone:pb-[max(0.5rem,env(safe-area-inset-bottom))] landscape-phone:pt-52 self-end pt-[clamp(7rem,min(23vw,20svh),20rem)] pb-4`}
+      >
+        <div className="scroll-driven:animate-hero-copy-leave scroll-driven:[animation-range:exit_20%_exit_80%] scroll-driven:[animation-timeline:--hero] grid items-end">
           {slides.map((slide, i) => (
             <HeroContent
               key={slide.src}
@@ -157,25 +181,30 @@ export function HeroSection({ slides }: Pick<Home, "slides">) {
             />
           ))}
         </div>
-        <div className="hero-controls">
+        <div className="max-phone:gap-2 mt-3 flex items-center gap-1.5 text-[0.9rem] font-semibold tabular-nums max-[381px]:flex-wrap max-[381px]:justify-end max-[381px]:gap-y-0">
           {count > 1 && (
             <>
-              <span className="hero-count" aria-hidden>
-                {pad(index + 1)} <i>/ {pad(count)}</i>
+              <span
+                className="hero-count max-phone:mr-1 mr-3.5 max-[381px]:hidden"
+                aria-hidden
+              >
+                {pad(index + 1)}{" "}
+                <i className="max-phone:hidden font-normal not-italic">/ {pad(count)}</i>
               </span>
-              <div className="hero-pages">
+              <div className="max-phone:gap-[3px] mr-auto flex max-w-[460px] flex-1 gap-2 max-[381px]:flex-[1_0_158px] max-[351px]:max-w-none max-[351px]:basis-full">
                 {slides.map((slide, i) => (
                   <button
                     key={slide.src}
+                    className={`${quietLink} group/page grid min-h-11 min-w-6 flex-1 items-center justify-items-stretch`}
                     aria-label={`Show slide ${i + 1}: ${slide.story?.title ?? slide.caption}`}
                     aria-current={i === index}
                     onClick={() => show(i)}
                   >
-                    <span>
+                    <span className="bg-surface/50 group-hover/page:bg-surface block h-0.5 overflow-hidden transition-[background-color] duration-200 ease-[ease]">
                       {i === index && (
                         <span
                           key={index}
-                          className="hero-progress"
+                          className="hero-progress bg-institute-primary data-[timed=true]:animate-hero-progress! block h-full origin-left [--progress-state:paused] data-[running=true]:[--progress-state:running]"
                           data-timed={playing && loaded.has(index)}
                           data-running={running}
                           onAnimationEnd={() => setTarget(following)}
@@ -185,10 +214,15 @@ export function HeroSection({ slides }: Pick<Home, "slides">) {
                   </button>
                 ))}
               </div>
-              <button aria-label="Previous slide" onClick={() => step(-1)}>
+              <button
+                className={control}
+                aria-label="Previous slide"
+                onClick={() => step(-1)}
+              >
                 <ArrowLeft size={19} />
               </button>
               <button
+                className={control}
                 aria-label={playing ? "Pause slideshow" : "Play slideshow"}
                 onClick={() => {
                   setChoice(!playing);
@@ -200,13 +234,20 @@ export function HeroSection({ slides }: Pick<Home, "slides">) {
               >
                 {playing ? <Pause size={17} /> : <Play size={17} />}
               </button>
-              <button aria-label="Next slide" onClick={() => step(1)}>
+              <button className={control} aria-label="Next slide" onClick={() => step(1)}>
                 <ArrowRight size={19} />
               </button>
             </>
           )}
-          <a className="hero-scroll" href="#updates">
-            Scroll <ArrowDown size={16} />
+          <a
+            className={`${quietLink} group/scroll max-phone:hidden ml-5 flex min-h-11 items-center gap-2`}
+            href="#updates"
+          >
+            Scroll{" "}
+            <ArrowDown
+              size={16}
+              className="ease-editorial transition-transform duration-[250ms] group-hover/scroll:translate-y-1"
+            />
           </a>
         </div>
       </div>

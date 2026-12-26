@@ -1,23 +1,47 @@
-# Public homepage
+# Backend integration
 
-The server component at `src/app/(public)/page.tsx` streams the homepage after the static masthead. The server alone reads the following variables. Restart Next after changing them. No browser API credentials or client query cache are needed.
+The backend lives in its own repository. This document is the contract it implements. The frontend makes no request to the current www.iisrr.in site.
+
+| Method and path | Used by | Success |
+| --- | --- | --- |
+| `GET /homepage` | Homepage | 200 `{ "data": { … } }` |
+| `GET /gallery` | `/gallery` | 200 `{ "data": [ … ] }` |
+| `GET /gallery?limit=8` | Homepage gallery section | 200 `{ "data": [ … ] }` |
+| `GET /think-tank` | `/think-tank` | 200 `{ "data": [ … ] }` |
+| `GET /governing-body` | `/about/governing-body` | 200 `{ "data": [ … ] }` |
+| `POST /contact` | `/contact` | 201 `{ "data": { "id": "…" } }` |
+
+Paths are relative to `API_BASE_URL`. All requests come from the Next.js server, never the browser, so CORS is not needed. It also means every contact message arrives from one IP address, so per-visitor rate limits based on that address will not work.
+
+## Settings
 
 | Variable | Meaning |
 | --- | --- |
-| HOME_DATA_SOURCE | `mock` by default. Set to `api` for HTTP. Other values are errors. |
+| HOME_DATA_SOURCE | `mock` by default, for the whole site: bundled content, no requests. Set to `api` to use the backend. |
 | API_BASE_URL | Required for API mode, e.g. `http://localhost:5000/api/v1`. Use HTTPS outside local development. |
+| MEDIA_BASE_URL | Optional. Where uploaded photographs are served. Defaults to the origin of `API_BASE_URL`. |
+
+Restart Next.js after changing them. Rebuild after changing the API or media address, because allowed image hosts are fixed at build time. Photographs on `localhost` work under `npm run dev` only.
+
+## Photographs
+
+Every photo in every response has `src`, `alt` and `caption`, all nonempty. `src` is an absolute URL under the media address, percent-encoded and without a query string, or the path of a file bundled in `public/images`. One invalid photo rejects the whole response.
+
+## Homepage
+
+The server component at `src/app/(public)/page.tsx` streams the homepage after the static masthead.
 
 Implement `GET /homepage` relative to this base. Respond with HTTP 200, JSON, and a top-level object with one field named `data`. Its complete example is the exported `homeData` in [the fixture](../src/features/home/data/home.data.ts). The response body is `JSON.stringify({ data: homeData })`. Both modes validate this field with [homeSchema](../src/features/home/types/home.types.ts). Keep institutional identity and permanent navigation in site.config.ts and navigation.config.ts.
 
-## Contract
+### Homepage fields
 
-All keys are required unless marked optional. Text is trimmed and nonempty. Links must be absolute HTTPS URLs. A photo contains `src` (local /images/ path ending in jpg, webp or png, deployed alongside the frontend), `alt` and `caption`. An edition contains `volume` and `issue` strings, `date` (YYYY-MM) and `url`.
+All keys are required unless marked optional. Text is trimmed and nonempty. Links must be absolute HTTPS URLs. An edition contains `volume` and `issue` strings, `date` (YYYY-MM) and `url`.
 
 | data field | Value |
 | --- | --- |
 | slides | One or more photos, in rotation order. Each may add `objectPosition` and `mobileObjectPosition` (such as `50% 30%`), `mobileWide` (true for a wider phone crop) and `story` with title, description and `cta` (label, and href as an HTTPS URL or page anchor). Without a story the caption is the headline. |
 | about | Photo |
-| gallery, activities | Ordered photo arrays. Use distinct sources. |
+| activities | Ordered photo array. Use distinct sources. |
 | journal | Null or edition plus name, description, print and online ISSNs as fields print and online, cover (photo or null), archive and guide URLs |
 | articles | Edition array extended with title, authors (nonempty string array), discipline, optional doi (bare identifier starting 10.) and optional pdf URL. Use an article permalink for url when available. |
 | announcements | Array of title, date (YYYY-MM or YYYY-MM-DD) and url |
@@ -26,6 +50,79 @@ All keys are required unless marked optional. Text is trimmed and nonempty. Link
 The service sorts articles and notices newest first. The view limits articles to five, hides empty notices, and uses the request date in Asia/Kolkata to separate upcoming from previous events. Events whose category contains workshop or training appear in the training section. With two or more activities, the last one illustrates the research section. Ordinary page navigation refreshes the date on a new server request.
 
 The fetch timeout is six seconds. HTTP errors, invalid JSON, invalid payloads, timeouts and network failures reject the request. The page offers retry and official links without substituting fixtures. Next caches the validated result with a 60-second client stale interval, 300-second background revalidation and 900-second expiry. A prior validated result may remain visible during revalidation.
+
+## Photo gallery
+
+`GET /gallery` returns published photographs, **newest upload first**. The frontend keeps that order, so the first eight are the homepage's recent photographs. `limit` is an optional positive integer. A `gallery` field in the homepage response is ignored.
+
+```json
+{
+  "data": [
+    {
+      "src": "https://api.example.org/uploads/gallery/museum-visit.jpg",
+      "alt": "Students gather around display cases during a guided visit",
+      "caption": "Museum visit at the Asiatic Society, Kolkata",
+      "category": "Workshops"
+    }
+  ]
+}
+```
+
+`category` is optional. Distinct categories become the filters on `/gallery` once there are two or more. Use a different `src` for each photograph. Upload images about 1600px wide. An empty array is valid and shows a message.
+
+Timeouts and caching match the homepage, so a new upload appears after about five to fifteen minutes. If the request fails, only the gallery section shows a message.
+
+## Think Tank
+
+`GET /think-tank` returns published people **in display order**. Groups appear on the page in the order they first occur. The complete example is [the fixture](../src/features/think-tank/data/think-tank.data.ts).
+
+```json
+{
+  "data": [
+    {
+      "id": "example-person",
+      "name": "Prof. (Dr.) Example Person",
+      "group": "Advisory board",
+      "role": "Convener",
+      "positions": ["Professor, Example University", "Former Dean, Example College"],
+      "biography": "One or more paragraphs of plain text.",
+      "photo": {
+        "src": "https://api.example.org/uploads/people/example-person.jpg",
+        "alt": "Prof. (Dr.) Example Person"
+      },
+      "links": [{ "label": "Google Scholar profile", "url": "https://scholar.google.com/" }]
+    }
+  ]
+}
+```
+
+`id` (unique string or number), `name` and `group` are required. `positions` may be omitted or empty. `role`, `biography`, `photo` and `links` may be omitted or null. The card shows `role`, or else the first position. The rest appears in the details. `photo.src` follows the rules under Photographs, but has no caption. Without a photo the page shows initials. Links must be absolute HTTP or HTTPS URLs, and one invalid link rejects the whole response. An empty array is valid and shows a message.
+
+Timeouts and caching match the homepage. If the request fails, only the list of people shows a message.
+
+## Governing body
+
+`GET /governing-body` returns the members in display order. Each record has the same fields and rules as a Think Tank person. Put the designation, such as `General Secretary`, in `role` and the occupation in `positions`. The complete example is [the fixture](../src/features/about/data/governing-body.data.ts).
+
+## Contact form
+
+`POST /contact` receives JSON. The frontend validates first, but the backend must apply the same rules.
+
+| Field | Rule |
+| --- | --- |
+| name | Required, up to 400 characters |
+| email | Required, valid address, up to 400 characters |
+| subject | String up to 400 characters, may be empty |
+| message | Required, up to 2000 characters, line breaks as `\n` |
+
+| Reply | What the visitor sees |
+| --- | --- |
+| 2xx `{ "data": { "id": "…" } }` | Sent. Reply only after the message is safely stored. `id` is a string or number. |
+| 422 `{ "error": { "message": "…", "fields": { "email": "…" } } }` | Each field's message beside that field |
+| Any other 4xx | Not sent, with an email address to use instead |
+| 5xx, invalid reply, network failure or 10-second timeout | Unconfirmed, because the message may have been stored |
+
+Nothing is retried automatically, and message contents are never logged. In mock mode the form says that messages cannot be sent yet and offers the institute's email address.
 
 ## Verification and editorial sources
 

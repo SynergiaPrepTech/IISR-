@@ -1,12 +1,8 @@
 import { z } from "zod";
+import { photoSchema as photo } from "@/lib/photo.schema";
 const text = z.string().trim().min(1);
 const url = z.url({ protocol: /^https$/ });
 const month = z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/);
-const photo = z.object({
-  src: z.string().regex(/^\/images\/(?:[\w-]+\/)*[\w-]+\.(jpg|webp|png)$/),
-  caption: text,
-  alt: text,
-});
 const position = z.string().regex(/^\d{1,3}% \d{1,3}%$/);
 // Everything beyond the photograph is optional, so plain photos remain valid slides.
 const slide = photo.extend({
@@ -65,12 +61,11 @@ export const homeSchema = z.object({
   announcements: z.array(
     z.object({ title: text, date: z.union([month, z.iso.date()]), url }),
   ),
-  gallery: z.array(photo),
   slides: z.array(slide).min(1),
   about: photo,
   activities: z.array(photo),
 });
 export type Home = z.infer<typeof homeSchema>;
 export type Article = Home["articles"][number];
-export type Photo = Home["gallery"][number];
+export type Photo = Home["activities"][number];
 export type HeroSlide = Home["slides"][number];

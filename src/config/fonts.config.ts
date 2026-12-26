@@ -19,3 +19,10 @@ export const serif = localFont({
   variable: "--source",
   adjustFontFallback: "Times New Roman",
 });
+/** Old English face, used only for the institute's name. */
+export const oldEnglish = localFont({
+  src: "../../public/fonts/manufacturing-consent-latin-400-normal.woff2",
+  weight: "400",
+  variable: "--old-english",
+  adjustFontFallback: "Times New Roman",
+});

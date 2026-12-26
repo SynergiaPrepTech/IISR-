@@ -94,7 +94,7 @@ Use the frontmatter values through the existing Tailwind v4 variables in `src/st
 
 ## Typography
 
-Source Serif 4 sets slide and section headlines, entry titles and event dates. DM Sans carries reading copy, captions (0.875rem) and actions (0.9375rem at 650). Font files and `src/styles/typography.css` are the source of truth.
+Source Serif 4 sets slide and section headlines, entry titles and event dates. DM Sans carries reading copy, captions (0.875rem) and actions (0.9375rem at 650). Font files and `src/components/shared/styles.ts` are the source of truth.
 
 ## Layout
 
@@ -109,6 +109,8 @@ Only dropdowns, the scrolled masthead and the journal cover cast shadows.
 ## Shapes
 
 Photographs have square corners. Actions and controls use a 3px radius.
+
+People cards on the Think Tank and governing body pages are the exception. The portrait fills a card with 16px corners. The name, short post and gold details button sit on a charcoal fade along the bottom, below the face.
 
 ## Components
 
