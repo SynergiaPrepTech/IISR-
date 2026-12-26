@@ -3,6 +3,7 @@ import { loadHome } from "@/features/home/services/home.service";
 import { homeData } from "@/features/home/data/home.data";
 import { homeSchema } from "@/features/home/types/home.types";
 import { kolkataDate } from "@/utils/formatDate";
+import { subjectGroups } from "@/features/journal/data/journal.data";
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -49,4 +50,8 @@ test("rejects unsafe navigation and invalid event durations", () => {
         .success,
     ).toBe(false);
   expect(kolkataDate(new Date("2026-06-01T18:30Z"))).toBe("2026-06-02");
+});
+test("subject coverage keeps all 41 published subjects", () => {
+  expect(subjectGroups.map(({ subjects }) => subjects.length)).toEqual([14, 7, 8, 8, 4]);
+  expect(new Set(subjectGroups.map(({ id }) => id)).size).toBe(subjectGroups.length);
 });

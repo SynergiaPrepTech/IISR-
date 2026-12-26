@@ -10,8 +10,10 @@ const entry = [
 /** Links to each chapter and marks the one being read. */
 export function ChapterIndex({
   chapters,
+  label = "Chapters",
 }: {
   chapters: { id: string; title: string; range: string }[];
+  label?: string;
 }) {
   const [current, setCurrent] = useState("");
   useEffect(() => {
@@ -32,7 +34,7 @@ export function ChapterIndex({
   }, [chapters]);
   return (
     <nav
-      aria-label="Chapters"
+      aria-label={label}
       className="laptop:sticky laptop:top-[calc(var(--masthead)+2.5rem)] self-start"
     >
       <ol className="max-laptop:grid max-laptop:grid-cols-2 max-laptop:gap-x-6 max-phone:grid-cols-1">

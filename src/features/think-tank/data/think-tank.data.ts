@@ -12,6 +12,10 @@ export const thinkTankData: Person[] = [
       "President-cum-Director (Honorary), Indian Institute of Social Reform & Research, Kolkata, India",
       "Former Dean (SW), University of Kalyani, India",
     ],
+    photo: {
+      src: "/images/members/asit-kumar-das.jpg",
+      alt: "Prof. (Dr.) Asit Kumar Das",
+    },
     links: [{ label: "Personal website", url: "https://drasitkumardas.wordpress.com/" }],
   },
   {
