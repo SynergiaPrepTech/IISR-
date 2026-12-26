@@ -36,7 +36,7 @@ export function WorkshopList({
           {list.map((e) => (
             <article
               key={e.title + e.start}
-              className="border-institute-primary border-t pt-[22px] pb-3.5"
+              className="border-institute-primary border-t pt-5.5 pb-3.5"
             >
               <strong className={meta}>
                 {formatDate(e.start)}

@@ -21,7 +21,7 @@ export function Logo({ place }: { place: keyof typeof places }) {
         alt=""
         width={76}
         height={76}
-        className="max-tablet:w-12 h-auto w-[60px] shrink-0"
+        className="max-tablet:w-12 h-auto w-15 shrink-0"
         preload
       />
       <InstituteName className={places[place].name} />

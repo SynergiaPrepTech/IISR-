@@ -40,7 +40,7 @@ export function PersonDialog({
           <Portrait
             person={person}
             sizes="168px"
-            className="max-phone:size-[112px] max-phone:text-[2.4rem] size-[168px] text-[3.5rem]"
+            className="max-phone:size-28 max-phone:text-[2.4rem] size-42 text-[3.5rem]"
           />
           <div className="min-w-0 flex-1">
             <p className={meta}>{person.group}</p>

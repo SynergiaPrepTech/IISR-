@@ -32,7 +32,7 @@ export function PageTransition() {
       <div
         ref={opening}
         id="opening"
-        className="animate-opening-lift border-institute-primary bg-warm-cream pointer-events-none fixed inset-0 z-30 grid place-content-center justify-items-center gap-[22px] border-b-4 p-6 text-center motion-reduce:hidden"
+        className="animate-opening-lift border-institute-primary bg-warm-cream pointer-events-none fixed inset-0 z-30 grid place-content-center justify-items-center gap-5.5 border-b-4 p-6 text-center motion-reduce:hidden"
         aria-hidden
         suppressHydrationWarning
       >
@@ -42,7 +42,7 @@ export function PageTransition() {
         >
           <InstituteName />
         </p>
-        <ul className="flex flex-wrap justify-center gap-x-[26px] gap-y-1 text-[0.9375rem] font-semibold">
+        <ul className="flex flex-wrap justify-center gap-x-6.5 gap-y-1 text-[0.9375rem] font-semibold">
           {work.map((item, i) => (
             <li
               key={item}

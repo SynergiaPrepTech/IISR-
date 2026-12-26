@@ -19,7 +19,7 @@ export default function RulesRegulationsPage() {
     <>
       <section className="bg-ivory">
         <div
-          className={`${wrap} max-phone:grid-cols-[1fr] max-phone:gap-[22px] grid grid-cols-[1fr_1fr] items-end gap-[7%] py-[clamp(3rem,5vw,5rem)]`}
+          className={`${wrap} max-phone:grid-cols-[1fr] max-phone:gap-5.5 grid grid-cols-[1fr_1fr] items-end gap-[7%] py-[clamp(3rem,5vw,5rem)]`}
         >
           <h1 className={`${display} ${ruled} animate-rule-in`}>
             Rules &amp; regulations

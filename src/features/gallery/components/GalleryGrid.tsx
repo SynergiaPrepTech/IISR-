@@ -36,7 +36,7 @@ export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
               src={photo.src}
               alt={photo.alt}
               fill
-              className="ease-editorial object-cover object-[50%_30%] transition-transform duration-[800ms] group-hover/photo:scale-104"
+              className="ease-editorial object-cover object-[50%_30%] transition-transform duration-800 group-hover/photo:scale-104"
               sizes="(max-width: 700px) 120vw, 60vw"
             />
             <Expand size={18} className={enlargeIcon} />

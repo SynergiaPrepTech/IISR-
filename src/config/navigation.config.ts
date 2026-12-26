@@ -14,7 +14,7 @@ export const navigation: [string, string | Item[]][] = [
       ["The institute", "/#about"],
       ["Aims & objectives", "/about/aims-objectives"],
       ["Governing body", "/about/governing-body"],
-      ["Rules & regulations", official("rules-regulafions")],
+      ["Rules & regulations", "/about/rules-regulations"],
     ],
   ],
   [

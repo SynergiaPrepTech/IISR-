@@ -10,7 +10,7 @@ export function Footer() {
   return (
     <footer
       id="contact"
-      className="bg-text-primary text-surface scroll-mt-(--masthead) pt-[clamp(3.5rem,6vw,5.5rem)] pb-[26px] [--focus-gap:transparent] [--focus-ring:var(--color-primary-light)]"
+      className="bg-text-primary text-surface scroll-mt-(--masthead) pt-[clamp(3.5rem,6vw,5.5rem)] pb-6.5 [--focus-gap:transparent] [--focus-ring:var(--color-primary-light)]"
     >
       <div className={wrap}>
         <StaggerContainer className="max-laptop:grid-cols-[1fr_1fr] max-laptop:gap-9 grid grid-cols-[2fr_1fr_1fr_1fr] gap-[4%] text-[0.94rem] max-[481px]:grid-cols-[1fr]">

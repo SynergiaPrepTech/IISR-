@@ -53,7 +53,7 @@ function Tile({
             src={photo.src}
             alt={photo.alt}
             fill
-            className="ease-editorial scroll-driven:animate-photo-drift scroll-driven:[animation-timeline:view()] object-cover object-[50%_30%] transition-[scale] duration-[800ms] group-hover/photo:scale-104"
+            className="ease-editorial scroll-driven:animate-photo-drift scroll-driven:[animation-timeline:view()] object-cover object-[50%_30%] transition-[scale] duration-800 group-hover/photo:scale-104"
             sizes={`(max-width: 700px) 89vw, ${Math.round((span / 12) * 88)}vw`}
             preload={first}
             onLoad={() => setLoaded(true)}

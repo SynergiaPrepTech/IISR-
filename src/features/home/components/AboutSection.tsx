@@ -52,7 +52,7 @@ export function AboutSection({ about }: Pick<Home, "about">) {
             Our work aims to widen access to quality education, particularly for
             disadvantaged groups, and inform local development programmes.
           </p>
-          <small className={`${note} my-[18px]`}>{site.registration}</small>
+          <small className={`${note} my-4.5`}>{site.registration}</small>
           <Action href={links.aims}>Our aims and objectives</Action>
         </div>
       </div>
