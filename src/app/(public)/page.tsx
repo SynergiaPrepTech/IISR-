@@ -3,6 +3,10 @@ import { connection } from "next/server";
 import { site } from "@/config/site.config";
 import { kolkataDate } from "@/utils/formatDate";
 import { PageLoader } from "@/components/feedback/PageLoader";
+import { ArticleSkeleton } from "@/components/feedback/skeletons/ArticleSkeleton";
+import { TableSkeleton } from "@/components/feedback/skeletons/TableSkeleton";
+import { Skeleton } from "@/components/ui/skeleton";
+import { headingSpace, row, wrap } from "@/components/shared/styles";
 import { ErrorState } from "@/components/feedback/ErrorState";
 import { PageTransition } from "@/components/animations/PageTransition";
 import { HashTarget } from "@/components/shared/HashTarget";
@@ -93,6 +97,27 @@ async function Content() {
     </>
   );
 }
+/** The hero's loader announces the wait, so the outlines below it stay silent. */
+function Loading() {
+  const heading = "text-display h-[1.02em] w-80 max-w-full";
+  return (
+    <>
+      <PageLoader />
+      <div aria-hidden>
+        <div className={`${wrap} ${row} py-section`}>
+          <Skeleton className={heading} />
+          <TableSkeleton />
+        </div>
+        <div className={`${wrap} pb-section`}>
+          <Skeleton className={`${heading} ${headingSpace}`} />
+          {Array.from({ length: 3 }, (_, i) => (
+            <ArticleSkeleton key={i} />
+          ))}
+        </div>
+      </div>
+    </>
+  );
+}
 export default function Home() {
   return (
     <>
@@ -101,7 +126,7 @@ export default function Home() {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(organisation) }}
       />
       <PageTransition />
-      <Suspense fallback={<PageLoader />}>
+      <Suspense fallback={<Loading />}>
         <Content />
       </Suspense>
     </>

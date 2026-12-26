@@ -1,14 +1,17 @@
+import { ProfileSkeleton } from "@/components/feedback/skeletons/ProfileSkeleton";
 import { prose } from "@/components/shared/styles";
+import { Skeleton } from "@/components/ui/skeleton";
 export function ThinkTankLoading() {
   return (
-    <div
-      className="max-laptop:grid-cols-2 max-phone:grid-cols-1 grid grid-cols-3 gap-6"
-      role="status"
-    >
+    <div role="status">
       <span className="sr-only">Loading people</span>
-      {Array.from({ length: 6 }, (_, i) => (
-        <i key={i} className="animate-placeholder bg-soft-cream aspect-4/5 rounded-2xl" />
-      ))}
+      {/* The group heading, then its people. */}
+      <Skeleton className="text-section mb-7 h-[1.02em] w-64 max-w-full" />
+      <div className="max-laptop:grid-cols-2 max-phone:grid-cols-1 grid grid-cols-3 gap-6">
+        {Array.from({ length: 6 }, (_, i) => (
+          <ProfileSkeleton key={i} />
+        ))}
+      </div>
     </div>
   );
 }

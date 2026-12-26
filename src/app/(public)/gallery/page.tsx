@@ -44,7 +44,7 @@ export default function Gallery() {
         </div>
       </section>
       <section className={`${wrap} pb-section pt-7`} aria-label="Photographs">
-        <Suspense fallback={<GalleryLoading />}>
+        <Suspense fallback={<GalleryLoading filters />}>
           <Photographs />
         </Suspense>
       </section>
