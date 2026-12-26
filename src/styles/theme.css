@@ -23,7 +23,11 @@
     var(--color-accent-orange) 49%,
     var(--color-soft-cream)
   );
-  --color-gold-link: color-mix(in srgb, var(--color-burgundy) 80%, var(--color-text-primary));
+  --color-gold-link: color-mix(
+    in srgb,
+    var(--color-burgundy) 80%,
+    var(--color-text-primary)
+  );
   /* Text */
   --color-text-primary: #222222;
   --color-text-secondary: #333333;
@@ -38,4 +42,27 @@
 
   /* Feedback */
   --color-error: oklch(0.577 0.245 27.325);
+
+  /* Breakpoints of the public site. `max-phone:` covers 700px and below, and so on. */
+  --breakpoint-phone: 701px;
+  --breakpoint-tablet: 861px;
+  --breakpoint-laptop: 1025px;
+  --breakpoint-wide: 1240px;
+
+  /* Fluid type and spacing */
+  --text-display: clamp(2.15rem, 4.4vw, 4.6rem);
+  --text-section: clamp(2rem, 3.25vw, 3.25rem);
+  --text-title: clamp(1.45rem, 2vw, 2rem);
+  --text-lede: clamp(1.45rem, 2.1vw, 2.3rem);
+  --text-prose: clamp(1rem, 1.2vw, 1.125rem);
+  --spacing-section: clamp(3.5rem, 7.4vw, 7.25rem);
+
+  --ease-editorial: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* The font files set these variables on the public layout, so they are read where used. */
+@theme inline {
+  --font-dm: var(--dm), sans-serif;
+  --font-serif: var(--source), serif;
+  --font-blackletter: var(--old-english), var(--source), serif;
 }

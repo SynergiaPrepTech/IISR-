@@ -7,6 +7,8 @@ The backend lives in its own repository. This document is the contract it implem
 | `GET /homepage` | Homepage | 200 `{ "data": { … } }` |
 | `GET /gallery` | `/gallery` | 200 `{ "data": [ … ] }` |
 | `GET /gallery?limit=8` | Homepage gallery section | 200 `{ "data": [ … ] }` |
+| `GET /think-tank` | `/think-tank` | 200 `{ "data": [ … ] }` |
+| `GET /governing-body` | `/about/governing-body` | 200 `{ "data": [ … ] }` |
 | `POST /contact` | `/contact` | 201 `{ "data": { "id": "…" } }` |
 
 Paths are relative to `API_BASE_URL`. All requests come from the Next.js server, never the browser, so CORS is not needed. It also means every contact message arrives from one IP address, so per-visitor rate limits based on that address will not work.
@@ -69,6 +71,38 @@ The fetch timeout is six seconds. HTTP errors, invalid JSON, invalid payloads, t
 `category` is optional. Distinct categories become the filters on `/gallery` once there are two or more. Use a different `src` for each photograph. Upload images about 1600px wide. An empty array is valid and shows a message.
 
 Timeouts and caching match the homepage, so a new upload appears after about five to fifteen minutes. If the request fails, only the gallery section shows a message.
+
+## Think Tank
+
+`GET /think-tank` returns published people **in display order**. Groups appear on the page in the order they first occur. The complete example is [the fixture](../src/features/think-tank/data/think-tank.data.ts).
+
+```json
+{
+  "data": [
+    {
+      "id": "example-person",
+      "name": "Prof. (Dr.) Example Person",
+      "group": "Advisory board",
+      "role": "Convener",
+      "positions": ["Professor, Example University", "Former Dean, Example College"],
+      "biography": "One or more paragraphs of plain text.",
+      "photo": {
+        "src": "https://api.example.org/uploads/people/example-person.jpg",
+        "alt": "Prof. (Dr.) Example Person"
+      },
+      "links": [{ "label": "Google Scholar profile", "url": "https://scholar.google.com/" }]
+    }
+  ]
+}
+```
+
+`id` (unique string or number), `name` and `group` are required. `positions` may be omitted or empty. `role`, `biography`, `photo` and `links` may be omitted or null. The card shows `role`, or else the first position. The rest appears in the details. `photo.src` follows the rules under Photographs, but has no caption. Without a photo the page shows initials. Links must be absolute HTTP or HTTPS URLs, and one invalid link rejects the whole response. An empty array is valid and shows a message.
+
+Timeouts and caching match the homepage. If the request fails, only the list of people shows a message.
+
+## Governing body
+
+`GET /governing-body` returns the members in display order. Each record has the same fields and rules as a Think Tank person. Put the designation, such as `General Secretary`, in `role` and the occupation in `positions`. The complete example is [the fixture](../src/features/about/data/governing-body.data.ts).
 
 ## Contact form
 

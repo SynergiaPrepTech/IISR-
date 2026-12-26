@@ -60,7 +60,7 @@ The frontend uses Next.js 16 App Router, React 19, TypeScript and Tailwind CSS 4
 | Edit a homepage section | [Home components](src/features/home/components), [article card](src/features/journal/components/articles/ArticleCard.tsx), [event list](src/features/conferences/components/ConferenceList.tsx) or [gallery](src/features/gallery/components/GalleryGrid.tsx) |
 | Edit the contact page or form | [Contact page](src/app/(public)/contact) and [contact feature](src/features/contact) |
 | Change the masthead, menus or footer | [Layout components](src/components/layout) |
-| Adjust typography, colours or responsive layout | [Local fonts](src/config/fonts.config.ts), [theme tokens](src/styles/theme.css), [global styles](src/app/globals.css) and [homepage styles](src/app/(public)/homepage.css) |
+| Adjust typography, colours or responsive layout | [Local fonts](src/config/fonts.config.ts), [theme tokens](src/styles/theme.css), [animations](src/styles/animations.css) and [shared Tailwind class lists](src/components/shared/styles.ts) |
 | Change API request handling | [Environment validation](src/config/env.config.ts), [endpoints](src/constants/api-endpoints.ts) and [HTTP client](src/lib/api-client.ts) |
 
 Preserve the official seal and institutional palette. Use Source Serif 4 for editorial headings and DM Sans for body text and controls. Follow [DESIGN.md](DESIGN.md) and [AGENTS.md](AGENTS.md) for responsive layout, accessibility and verification. Check publication details, dates and links against official records before updating content.

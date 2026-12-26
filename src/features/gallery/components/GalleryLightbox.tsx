@@ -1,5 +1,6 @@
 "use client";
 import { BrandText } from "@/components/shared/branding/BrandText";
+import { backdrop, button, line } from "@/components/shared/styles";
 import type { RefObject } from "react";
 import Image from "next/image";
 import { X, ArrowLeft, ArrowRight } from "lucide-react";
@@ -23,7 +24,7 @@ export function GalleryLightbox({
     <dialog
       aria-label="Photo gallery"
       ref={dialog}
-      className="viewer"
+      className={`${backdrop} bg-text-primary text-surface m-auto w-[min(1120px,94vw)] max-w-none p-3`}
       onClick={(e) => {
         if (e.target === dialog.current) dialog.current?.close();
       }}
@@ -32,7 +33,11 @@ export function GalleryLightbox({
         if (e.key === "ArrowRight") move(1);
       }}
     >
-      <button aria-label="Close gallery" onClick={() => dialog.current?.close()}>
+      <button
+        className={`${button} ml-auto grid`}
+        aria-label="Close gallery"
+        onClick={() => dialog.current?.close()}
+      >
         <X />
       </button>
       <Image
@@ -41,15 +46,24 @@ export function GalleryLightbox({
         alt={current.alt}
         width={1000}
         height={680}
+        className="animate-brighten h-[65dvh] w-full object-contain"
       />
-      <div className="line">
-        <button aria-label="Previous image" onClick={() => move(-1)}>
+      <div className={`${line} justify-between gap-[0.65rem] p-2.5 text-center`}>
+        <button
+          className={`${button} grid`}
+          aria-label="Previous image"
+          onClick={() => move(-1)}
+        >
           <ArrowLeft />
         </button>
         <span aria-live="polite">
           {position + 1} / {photos.length} · <BrandText>{current.caption}</BrandText>
         </span>
-        <button aria-label="Next image" onClick={() => move(1)}>
+        <button
+          className={`${button} grid`}
+          aria-label="Next image"
+          onClick={() => move(1)}
+        >
           <ArrowRight />
         </button>
       </div>

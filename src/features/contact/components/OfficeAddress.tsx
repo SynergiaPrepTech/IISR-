@@ -1,10 +1,10 @@
 import { Action } from "@/components/shared/CallToAction";
+import { prose } from "@/components/shared/styles";
 import { site } from "@/config/site.config";
 export function OfficeAddress() {
   return (
-    <div>
-      <h3>Office</h3>
-      <p>{site.address}</p>
+    <>
+      <p className={`${prose} text-prose`}>{site.address}</p>
       <Action
         href={
           "https://www.google.com/maps/search/?api=1&query=" +
@@ -13,6 +13,6 @@ export function OfficeAddress() {
       >
         Find us on Google Maps
       </Action>
-    </div>
+    </>
   );
 }

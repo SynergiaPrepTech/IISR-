@@ -12,15 +12,15 @@ export const navigation: [string, string | Item[]][] = [
     "About",
     [
       ["The institute", "/#about"],
-      ["Aims & objectives", links.aims],
-      ["Governing body", official("governing-body")],
+      ["Aims & objectives", "/about/aims-objectives"],
+      ["Governing body", "/about/governing-body"],
       ["Rules & regulations", official("rules-regulafions")],
     ],
   ],
   [
     "Research",
     [
-      ["Think Tank", official("/think-tank")],
+      ["Think Tank", "/think-tank"],
       ["Latest publications", "/#research"],
       ["Plagiarism & academic integrity", official("research")],
       ["Subject coverage", official("journal/subject-coverage")],
