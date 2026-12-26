@@ -191,7 +191,7 @@ export function HeroSection({ slides }: Pick<Home, "slides">) {
                 {pad(index + 1)}{" "}
                 <i className="max-phone:hidden font-normal not-italic">/ {pad(count)}</i>
               </span>
-              <div className="max-phone:gap-[3px] mr-auto flex max-w-[460px] flex-1 gap-2 max-[381px]:flex-[1_0_158px] max-[351px]:max-w-none max-[351px]:basis-full">
+              <div className="max-phone:gap-0.75 mr-auto flex max-w-115 flex-1 gap-2 max-[381px]:flex-[1_0_158px] max-[351px]:max-w-none max-[351px]:basis-full">
                 {slides.map((slide, i) => (
                   <button
                     key={slide.src}
@@ -246,7 +246,7 @@ export function HeroSection({ slides }: Pick<Home, "slides">) {
             Scroll{" "}
             <ArrowDown
               size={16}
-              className="ease-editorial transition-transform duration-[250ms] group-hover/scroll:translate-y-1"
+              className="ease-editorial transition-transform duration-250 group-hover/scroll:translate-y-1"
             />
           </a>
         </div>

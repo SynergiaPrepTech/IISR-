@@ -22,7 +22,7 @@ export function Portrait({
           alt={person.photo.alt}
           fill
           sizes={sizes}
-          className="ease-editorial object-cover object-[50%_25%] transition-[scale] duration-[800ms] group-hover/person:scale-104"
+          className="ease-editorial object-cover object-[50%_25%] transition-[scale] duration-800 group-hover/person:scale-104"
         />
       ) : (
         <span aria-hidden>{initials(person.name)}</span>

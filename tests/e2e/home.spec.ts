@@ -157,3 +157,21 @@ test("held-back content appears when scrolled to", async ({ page }) => {
   await expect(gallery).toHaveAttribute("data-reveal", "shown");
   await expect(gallery.locator("button").first()).toHaveCSS("opacity", "1");
 });
+test("subject coverage lists every group and marks the one being read", async ({
+  page,
+}) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/journal/subject-coverage");
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText("Subject coverage");
+  await expect(page.locator(".subject")).toHaveCount(41);
+  const index = page.getByRole("navigation", { name: "Subject groups" });
+  const social = index.getByRole("link", { name: /^Social Sciences/ });
+  await social.click();
+  await expect(page).toHaveURL(/#social-sciences$/);
+  await expect(page.getByRole("heading", { name: "Social Sciences" })).toBeInViewport();
+  await page
+    .locator("#social-sciences .subject")
+    .nth(4)
+    .evaluate((e) => e.scrollIntoView({ block: "center" }));
+  await expect(social).toHaveAttribute("aria-current", "location");
+});

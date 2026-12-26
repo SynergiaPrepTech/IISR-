@@ -21,7 +21,7 @@ export default function AimsObjectivesPage() {
     <>
       <section className="bg-ivory">
         <div
-          className={`${wrap} max-phone:grid-cols-[1fr] max-phone:gap-[22px] grid grid-cols-[1fr_1fr] items-end gap-[7%] pt-[clamp(3rem,5vw,5rem)] pb-[clamp(2rem,3.5vw,3.5rem)]`}
+          className={`${wrap} max-phone:grid-cols-[1fr] max-phone:gap-5.5 grid grid-cols-[1fr_1fr] items-end gap-[7%] pt-[clamp(3rem,5vw,5rem)] pb-[clamp(2rem,3.5vw,3.5rem)]`}
         >
           <h1 className={`${display} ${ruled} animate-rule-in`}>Aims &amp; objectives</h1>
           <p className="text-text-secondary animate-rise-in max-w-[64ch] font-serif text-[clamp(1.3rem,1.75vw,1.8rem)] leading-[1.3] font-[420] tracking-[-0.02em] text-pretty">

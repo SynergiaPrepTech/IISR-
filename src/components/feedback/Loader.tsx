@@ -4,7 +4,7 @@ export function Loader() {
   const writing = "animate-write-line stroke-text-primary [animation-delay:inherit]";
   return (
     <svg
-      className="w-[168px] overflow-visible stroke-current stroke-[1.6]"
+      className="w-42 overflow-visible stroke-current stroke-[1.6]"
       viewBox="0 0 120 72"
       fill="none"
       strokeLinejoin="round"

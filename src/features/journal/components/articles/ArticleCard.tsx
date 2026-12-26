@@ -14,7 +14,7 @@ import { ArrowUpRight } from "lucide-react";
 export function ArticleCard({ article: a }: { article: Article }) {
   return (
     <article
-      className={`${row} border-rule hover:border-institute-primary max-phone:gap-3 max-phone:py-[22px] border-t py-[30px] transition-[border-color] duration-[250ms] ease-[ease]`}
+      className={`${row} border-rule hover:border-institute-primary max-phone:gap-3 max-phone:py-5.5 border-t py-7.5 transition-[border-color] duration-250 ease-[ease]`}
     >
       <div>
         <strong className={meta}>{a.discipline}</strong>

@@ -14,7 +14,7 @@ export const navigation: [string, string | Item[]][] = [
       ["The institute", "/#about"],
       ["Aims & objectives", "/about/aims-objectives"],
       ["Governing body", "/about/governing-body"],
-      ["Rules & regulations", official("rules-regulafions")],
+      ["Rules & regulations", "/about/rules-regulations"],
     ],
   ],
   [
@@ -23,7 +23,7 @@ export const navigation: [string, string | Item[]][] = [
       ["Think Tank", "/think-tank"],
       ["Latest publications", "/#research"],
       ["Plagiarism & academic integrity", official("research")],
-      ["Subject coverage", official("journal/subject-coverage")],
+      ["Subject coverage", "/journal/subject-coverage"],
     ],
   ],
   [
@@ -92,7 +92,7 @@ export const footer: [string, Item[]][] = [
     [
       quick[1],
       ["Manuscript enquiries", "mailto:" + site.email + "?subject=Manuscript%20enquiry"],
-      ["Subject coverage", official("journal/subject-coverage")],
+      ["Subject coverage", "/journal/subject-coverage"],
       ["Copyright form (PDF)", links.copyright],
     ],
   ],

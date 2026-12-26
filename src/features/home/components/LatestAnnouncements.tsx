@@ -28,7 +28,7 @@ export function LatestAnnouncements({ announcements }: Pick<Home, "announcements
           <div role="listitem" key={n.url + n.date} className="group/item">
             <a
               href={n.url}
-              className={`${quietLink} group/link border-rule hover:border-institute-primary hover:text-text-primary max-phone:grid-cols-[1fr_auto] max-phone:gap-1.5 max-phone:text-[1rem] grid grid-cols-[132px_1fr_auto] items-baseline gap-[18px] border-b py-[22px] text-[1.08rem] font-[550] group-first/item:pt-1.5`}
+              className={`${quietLink} group/link border-rule hover:border-institute-primary hover:text-text-primary max-phone:grid-cols-[1fr_auto] max-phone:gap-1.5 max-phone:text-[1rem] grid grid-cols-[132px_1fr_auto] items-baseline gap-4.5 border-b py-5.5 text-[1.08rem] font-[550] group-first/item:pt-1.5`}
             >
               <time dateTime={n.date} className={`${meta} max-phone:col-span-2`}>
                 {formatDate(n.date)}

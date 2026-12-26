@@ -90,7 +90,7 @@ export function ContactForm() {
     <form
       ref={form}
       action={action}
-      className="border-institute-primary grid gap-[22px] border-t-2 pt-[26px]"
+      className="border-institute-primary grid gap-5.5 border-t-2 pt-6.5"
       aria-labelledby="contact-form-title"
       noValidate
       onSubmit={(e) => {
@@ -103,7 +103,7 @@ export function ContactForm() {
       <div
         ref={result}
         tabIndex={-1}
-        className="not-empty:border-institute-primary not-empty:bg-soft-cream scroll-mt-[calc(var(--masthead)+3rem)] not-empty:border not-empty:px-[22px] not-empty:py-5 empty:absolute"
+        className="not-empty:border-institute-primary not-empty:bg-soft-cream scroll-mt-[calc(var(--masthead)+3rem)] not-empty:border not-empty:px-5.5 not-empty:py-5 empty:absolute"
         role="status"
       >
         {status === "sent" && (

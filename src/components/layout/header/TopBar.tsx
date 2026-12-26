@@ -6,7 +6,7 @@ export function TopBar() {
   return (
     <div className="bg-accent-orange text-text-primary font-[550] [--focus-gap:transparent]">
       <div
-        className={`${wrap} max-tablet:justify-between max-phone:gap-3 max-phone:text-[0.8rem] flex min-h-(--bar) items-center gap-[26px] text-[0.835rem]`}
+        className={`${wrap} max-tablet:justify-between max-phone:gap-3 max-phone:text-[0.8rem] flex min-h-(--bar) items-center gap-6.5 text-[0.835rem]`}
       >
         <a className={`${item} flex font-[750]`} href={links.current}>
           Read the current journal issue <ArrowUpRight size={15} aria-hidden />

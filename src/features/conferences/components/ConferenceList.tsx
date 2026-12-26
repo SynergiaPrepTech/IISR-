@@ -28,7 +28,7 @@ function EventRow({ event: e, today }: { event: Event; today: string }) {
       ? start.getUTCDate() + "–" + end.getUTCDate()
       : String(start.getUTCDate());
   return (
-    <article className="border-rule max-laptop:grid-cols-[132px_1fr] max-laptop:gap-x-6 max-laptop:gap-y-4 max-phone:grid-cols-[1fr] max-phone:gap-3 grid grid-cols-[168px_1fr_auto] gap-8 pb-[30px] not-first:border-t not-first:pt-[30px]">
+    <article className="border-rule max-laptop:grid-cols-[132px_1fr] max-laptop:gap-x-6 max-laptop:gap-y-4 max-phone:grid-cols-[1fr] max-phone:gap-3 grid grid-cols-[168px_1fr_auto] gap-8 pb-7.5 not-first:border-t not-first:pt-7.5">
       <p className={`${prose} text-prose`}>
         <time dateTime={e.start} className={`${meta} block`}>
           <span className="sr-only">

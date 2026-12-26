@@ -7,7 +7,7 @@ const detail = `${link} flex min-h-11 w-fit items-center font-[550] underline de
 export function ContactInfo() {
   return (
     <div>
-      <div className="border-institute-primary border-t-2 py-[22px]">
+      <div className="border-institute-primary border-t-2 py-5.5">
         <h3 className={subheading}>Office</h3>
         <OfficeAddress />
       </div>
