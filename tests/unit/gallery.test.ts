@@ -29,7 +29,7 @@ test("mock mode makes no request", async () => {
 test("reads photographs from the backend in its order", async () => {
   const data = [
     { ...photo("http://localhost:5000/uploads/new.jpg"), category: "Workshops" },
-    photo("/images/workshops/017.jpg"),
+    photo("/images/workshops/017.webp"),
   ];
   const fetch = api(data);
   expect(await loadGallery()).toEqual(data);

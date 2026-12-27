@@ -32,7 +32,7 @@ export const navigation: [string, string | Item[]][] = [
       quick[0],
       quick[1],
       ["Previous issues", links.archive],
-      ["Editorial board", official("journal/editorial-board")],
+      ["Editorial board", "/journal/editorial-board"],
       ["About the journal", links.journal],
       ["Membership & subscription", official("journal/membership-subscription")],
       ["Subscribers", official("journal/subscription")],

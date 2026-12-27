@@ -32,7 +32,7 @@ export function ContactIntro() {
         <figure>
           <ImageReveal>
             <Image
-              src="/images/workshops/007.jpg"
+              src="/images/workshops/007.webp"
               width={1221}
               height={652}
               sizes="(max-width: 700px) 100vw, 52vw"

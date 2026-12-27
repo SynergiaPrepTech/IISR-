@@ -40,7 +40,7 @@ const survey = {
   caption: "Field research on waste recovery in Kadapara, Kolkata",
 };
 const hall = {
-  src: "/images/workshops/007.jpg",
+  src: "/images/workshops/007.webp",
   alt: "The workshop audience in the wood-panelled hall",
   caption: "Vidyasagar Hall, the Asiatic Society, Kolkata",
 };

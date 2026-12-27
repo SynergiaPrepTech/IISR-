@@ -36,7 +36,7 @@ export const metadata = {
     description,
     url: site.url,
     type: "website",
-    images: [new URL("/images/workshops/017.jpg", site.url).href],
+    images: [new URL("/images/workshops/017.webp", site.url).href],
   },
 };
 const organisation = {

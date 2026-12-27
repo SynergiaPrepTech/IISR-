@@ -14,7 +14,7 @@ export const governingBodyData: Person[] = [
       "Educationist, Academic Planner & Administrator",
     ],
     photo: {
-      src: "/images/members/asit-kumar-das.jpg",
+      src: "/images/members/asit-kumar-das.webp",
       alt: "Prof. (Dr.) Asit Kumar Das",
     },
     links: [{ label: "Personal website", url: "https://drasitkumardas.wordpress.com/" }],
