@@ -8,7 +8,7 @@ export const site = {
   director: "Prof. (Dr.) Asit Kr. Das",
   registration:
     "Registered under the West Bengal Societies Registration Act, 1961 · SO210729 (2013–14)",
-  logo: "/images/branding/seal.png",
+  logo: "/images/branding/seal.webp",
 };
 /** Full path, so the logo and Home link work from every page. */
 export const home = "/#top";

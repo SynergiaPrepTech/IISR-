@@ -49,6 +49,12 @@ If the homepage shows a retry prompt, check the source setting, endpoint and res
 
 Both use the same settings as the homepage. In mock mode `/gallery` shows bundled photographs, and the contact form asks visitors to send an email instead because nothing can be delivered. The [integration guide](docs/api-integration.md) is the full contract for the separate backend repository.
 
+## Accounts and courses
+
+Set `NEXT_PUBLIC_ACCOUNT_API_URL` to the IISRR backend, for example `http://localhost:8520/api/v1`, and restart. It is separate from `HOME_DATA_SOURCE`, so the other pages can stay on bundled content. While it is empty, the header hides "Sign in" and the course pages say that courses could not be loaded.
+
+Visitors register or sign in, choose a course at `/courses`, and send a payment receipt. `/account` shows each decision. Applications are approved or rejected in the admin portal, which is on the journal's site at `/admin`. [Backend integration](docs/api-integration.md#accounts-and-courses) lists the requests.
+
 ## Where to make changes
 
 The frontend uses Next.js 16 App Router, React 19, TypeScript and Tailwind CSS 4. The `@/` import alias resolves to `src/`.

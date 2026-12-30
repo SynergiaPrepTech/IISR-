@@ -36,7 +36,7 @@ export const objectiveChapters: ObjectiveChapter[] = [
     id: "awareness-learning",
     title: "Awareness and learning",
     photo: {
-      src: "/images/workshops/028.jpg",
+      src: "/images/workshops/028.webp",
       alt: "Students gather around display cases during a guided visit",
       caption: "Museum visit at the Asiatic Society, Kolkata",
       width: 771,

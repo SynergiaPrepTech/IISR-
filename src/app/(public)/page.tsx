@@ -12,6 +12,7 @@ import { PageTransition } from "@/components/animations/PageTransition";
 import { HashTarget } from "@/components/shared/HashTarget";
 import { FadeUp } from "@/components/animations/FadeUp";
 import { getHomePageData } from "@/features/home/services/home.service";
+import { getHeroSlides } from "@/features/home/services/hero.service";
 import { ConferenceList } from "@/features/conferences/components/ConferenceList";
 import { WorkshopList } from "@/features/workshops/components/WorkshopList";
 import { HeroSection } from "@/features/home/components/HeroSection";
@@ -36,7 +37,7 @@ export const metadata = {
     description,
     url: site.url,
     type: "website",
-    images: [new URL("/images/workshops/017.jpg", site.url).href],
+    images: [new URL("/images/workshops/017.webp", site.url).href],
   },
 };
 const organisation = {
@@ -57,6 +58,7 @@ async function Content() {
     return null;
   });
   if (!data) return <ErrorState />;
+  const slides = await getHeroSlides(data.slides);
   const today = kolkataDate(new Date());
   const isTraining = (e: { category: string }) => /workshop|training/i.test(e.category);
   // The last activity photograph illustrates the research section when there is one to spare.
@@ -65,7 +67,8 @@ async function Content() {
   const fieldwork = data.activities.length > 1 ? data.activities.at(-1) : undefined;
   return (
     <>
-      <HeroSection slides={data.slides} />
+      {/* A changed list starts again from its first slide. */}
+      <HeroSection key={slides.map(({ src }) => src).join()} slides={slides} />
       <QuickAccessSection />
       <LatestAnnouncements announcements={data.announcements} />
       <FadeUp>

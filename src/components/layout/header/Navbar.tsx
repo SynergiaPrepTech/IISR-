@@ -1,11 +1,19 @@
 "use client";
-import { useRef, useState } from "react";
+import { Suspense, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { home, links } from "@/config/site.config";
 import { navigation } from "@/config/navigation.config";
+import { AccountLink } from "@/features/auth/components/AccountLink";
 import { Action } from "@/components/shared/CallToAction";
-import { backdrop, button, link, quietLink, underline } from "@/components/shared/styles";
+import {
+  actionStyles,
+  backdrop,
+  button,
+  link,
+  quietLink,
+  underline,
+} from "@/components/shared/styles";
 
 const item = `${quietLink} group/item relative flex min-w-0 items-center gap-[5px]`;
 const subLink = `${link} block py-[11px] font-[550] hover:decoration-institute-primary hover:decoration-2`;
@@ -40,10 +48,21 @@ const drawerMenu: typeof bar = {
   wideEntry: "",
 };
 
-function NavItems({ close }: { close?: () => void }) {
+type NavProps = { close?: () => void };
+/** On pages with an address known only on request, the current page is marked afterwards. */
+function MainNav(props: NavProps) {
+  return (
+    <Suspense fallback={<NavItems {...props} pathname={null} />}>
+      <CurrentNav {...props} />
+    </Suspense>
+  );
+}
+function CurrentNav(props: NavProps) {
+  return <NavItems {...props} pathname={usePathname()} />;
+}
+function NavItems({ close, pathname }: NavProps & { pathname: string | null }) {
   const [open, set] = useState("");
   const styles = close ? drawerMenu : bar;
-  const pathname = usePathname();
   const mouse = useRef(false);
   const nav = useRef<HTMLElement>(null);
   return (
@@ -154,7 +173,7 @@ export function Navbar() {
   return (
     <>
       <div className="max-wide:hidden">
-        <NavItems />
+        <MainNav />
       </div>
       <button
         className={`${button} wide:hidden grid`}
@@ -180,10 +199,11 @@ export function Navbar() {
           >
             <X />
           </button>
-          <NavItems close={close} />
+          <MainNav close={close} />
           <Action variant="solid" className="mt-6" href={links.guide}>
             Author Guidelines
           </Action>
+          <AccountLink className={`${actionStyles.outline} mt-3`} />
         </div>
       </dialog>
     </>

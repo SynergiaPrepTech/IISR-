@@ -47,6 +47,13 @@ test("without a backend nothing is sent or reported as sent", async () => {
   expect(await sendMessage(values)).toMatchObject({ status: "unavailable", values });
   expect(fetch).not.toHaveBeenCalled();
 });
+test("can use the backend while the rest of the site stays on fixtures", async () => {
+  vi.stubEnv("HOME_DATA_SOURCE", "mock");
+  vi.stubEnv("CONTACT_DATA_SOURCE", "api");
+  const fetch = reply(Response.json({ data: { id: "m1" } }, { status: 201 }));
+  expect(await sendMessage(values)).toMatchObject({ status: "sent" });
+  expect(fetch).toHaveBeenCalledOnce();
+});
 test("invalid input is never forwarded", async () => {
   const fetch = reply(Response.json({ data: { id: 1 } }));
   const state = await sendMessage({

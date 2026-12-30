@@ -23,6 +23,13 @@ test("mock mode makes no request", async () => {
   expect(await loadGoverningBody()).toEqual(governingBodyData);
   expect(fetch).not.toHaveBeenCalled();
 });
+test("can use the backend while the rest of the site stays on fixtures", async () => {
+  const fetch = api([]);
+  vi.stubEnv("HOME_DATA_SOURCE", "mock");
+  vi.stubEnv("MEMBERS_DATA_SOURCE", "api");
+  expect(await loadGoverningBody()).toEqual([]);
+  expect(fetch).toHaveBeenCalledOnce();
+});
 test("reads members from the backend and never falls back to fixtures", async () => {
   const data = [{ id: 1, name: "A", group: "Members", role: "Member", positions: [] }];
   const fetch = api(data);

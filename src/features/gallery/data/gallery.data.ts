@@ -8,19 +8,19 @@ export const galleryData: GalleryPhoto[] = [
       "Nobel laureate Dr. Robin Warren (middle) and Dr. Asit Kr. Das, Director, IISRR, at the World Conference on Science & Technology Education, Perth, Australia, 12 July 2007",
   },
   {
-    src: "/images/workshops/017.jpg",
+    src: "/images/workshops/017.webp",
     category: "Workshops",
     alt: "A student addresses a packed hall at the Asiatic Society",
     caption: "Students’ Incubation Workshop, Kolkata",
   },
   {
-    src: "/images/workshops/005.jpg",
+    src: "/images/workshops/005.webp",
     category: "Workshops",
     alt: "Participants at the opening ceremony",
     caption: "Workshop opening, Kolkata",
   },
   {
-    src: "/images/workshops/028.jpg",
+    src: "/images/workshops/028.webp",
     category: "Workshops",
     alt: "Students gather around display cases during a guided visit",
     caption: "Museum visit at the Asiatic Society, Kolkata",
@@ -33,13 +33,13 @@ export const galleryData: GalleryPhoto[] = [
       "Scientists from different countries with Dr. Asit Kr. Das, Director, IISRR, at the Town Hall, Perth, Australia, during the World Conference on Science & Technology Education, 11 July 2007",
   },
   {
-    src: "/images/gallery/harbour.jpg",
+    src: "/images/gallery/harbour.webp",
     category: "Field research",
     alt: "Fishing boats and workers on the shore",
     caption: "Survey of fishing communities, Rameswaram",
   },
   {
-    src: "/images/workshops/030.jpg",
+    src: "/images/workshops/030.webp",
     category: "Workshops",
     alt: "Students examine documents around a library table",
     caption: "Library visit, Kolkata",

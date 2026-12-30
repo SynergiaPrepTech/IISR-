@@ -13,7 +13,7 @@ export const thinkTankData: Person[] = [
       "Former Dean (SW), University of Kalyani, India",
     ],
     photo: {
-      src: "/images/members/asit-kumar-das.jpg",
+      src: "/images/members/asit-kumar-das.webp",
       alt: "Prof. (Dr.) Asit Kumar Das",
     },
     links: [{ label: "Personal website", url: "https://drasitkumardas.wordpress.com/" }],

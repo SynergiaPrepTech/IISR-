@@ -1,4 +1,4 @@
-import { apiEnvironment } from "@/config/env.config";
+import { contactEnvironment } from "@/config/env.config";
 import { endpoints } from "@/constants/api-endpoints";
 import { ApiError, requestData } from "@/lib/api-client";
 import { receiptSchema, rejectionSchema } from "../schemas/contact.schema";
@@ -19,7 +19,7 @@ export async function sendMessage(values: ContactMessage): Promise<ContactState>
   const { data, errors } = validateMessage(values);
   if (!data) return { status: "invalid", errors, values };
   try {
-    const { source, base } = apiEnvironment();
+    const { source, base } = contactEnvironment();
     // Without a backend nothing can be delivered, so never pretend that it was.
     if (source === "mock") return { status: "unavailable", errors: {}, values };
     await requestData(base + endpoints.contact, receiptSchema, {

@@ -1,5 +1,5 @@
-import { cacheLife } from "next/cache";
-import { apiEnvironment } from "@/config/env.config";
+import { connection } from "next/server";
+import { galleryEnvironment } from "@/config/env.config";
 import { endpoints } from "@/constants/api-endpoints";
 import { requestData } from "@/lib/api-client";
 import { gallerySchema } from "../schemas/gallery.schema";
@@ -7,7 +7,7 @@ import type { GalleryPhoto } from "../types/gallery.types";
 
 /** Newest first. Pass a limit for the most recent photographs only. */
 export async function loadGallery(limit?: number): Promise<GalleryPhoto[]> {
-  const { source, base } = apiEnvironment();
+  const { source, base } = galleryEnvironment();
   const photos =
     source === "mock"
       ? gallerySchema.parse((await import("../data/gallery.data")).galleryData)
@@ -19,15 +19,12 @@ export async function loadGallery(limit?: number): Promise<GalleryPhoto[]> {
         ).data;
   return photos.slice(0, limit);
 }
-async function getGallery(limit?: number) {
-  "use cache";
-  cacheLife({ stale: 60, revalidate: 300, expire: 900 });
-  return loadGallery(limit);
-}
-/** Null means the photographs could not be loaded. An empty list means there are none. */
+/** Read on every visit, so that an upload appears at once.
+    Null means the photographs could not be loaded. An empty list means there are none. */
 export async function getGalleryPhotos(limit?: number) {
+  await connection();
   try {
-    return await getGallery(limit);
+    return await loadGallery(limit);
   } catch (error) {
     console.error(
       "Gallery unavailable",

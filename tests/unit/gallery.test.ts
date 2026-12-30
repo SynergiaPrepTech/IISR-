@@ -26,10 +26,17 @@ test("mock mode makes no request", async () => {
   expect(await loadGallery(8)).toHaveLength(8);
   expect(fetch).not.toHaveBeenCalled();
 });
+test("can use the backend while the rest of the site stays on fixtures", async () => {
+  const fetch = api([]);
+  vi.stubEnv("HOME_DATA_SOURCE", "mock");
+  vi.stubEnv("GALLERY_DATA_SOURCE", "api");
+  expect(await loadGallery()).toEqual([]);
+  expect(fetch).toHaveBeenCalledOnce();
+});
 test("reads photographs from the backend in its order", async () => {
   const data = [
     { ...photo("http://localhost:5000/uploads/new.jpg"), category: "Workshops" },
-    photo("/images/workshops/017.jpg"),
+    photo("/images/workshops/017.webp"),
   ];
   const fetch = api(data);
   expect(await loadGallery()).toEqual(data);
