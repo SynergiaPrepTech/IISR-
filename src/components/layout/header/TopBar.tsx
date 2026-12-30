@@ -1,4 +1,5 @@
 import { ArrowUpRight, Mail, Phone } from "lucide-react";
+import { AccountLink } from "@/features/auth/components/AccountLink";
 import { link, wrap } from "@/components/shared/styles";
 import { links, site } from "@/config/site.config";
 const item = `${link} min-h-6 items-center gap-[0.65rem] whitespace-nowrap`;
@@ -31,6 +32,7 @@ export function TopBar() {
           <Phone size={14} aria-hidden />
           {site.phone}
         </a>
+        <AccountLink className={`${item} max-phone:hidden flex`} />
       </div>
     </div>
   );

@@ -126,6 +126,23 @@ Timeouts and caching match the homepage. If the request fails, only the list of 
 
 Nothing is retried automatically, and message contents are never logged. In mock mode the form says that messages cannot be sent yet and offers the institute's email address.
 
+## Accounts and courses
+
+These use another backend address, `NEXT_PUBLIC_ACCOUNT_API_URL`, and the answer format `{ success, message, data }`. Errors add `code` and `errors: [{ field, message }]`.
+
+| Request | Used by |
+| --- | --- |
+| `GET /courses` | `/courses` and `/courses/[courseId]`, on the server, read on every visit so new courses appear at once |
+| `POST /auth/register`, `/auth/register/verify` | `/register`, with an emailed code |
+| `POST /auth/login`, `/auth/login/otp`, `/auth/login/otp/verify` | `/login`, with a password or an emailed code |
+| `POST /auth/refresh`, `/auth/logout`, `GET /auth/me` | The session on every account page |
+| `POST /enrollments` | The application form, as `multipart/form-data` with a PDF, JPG or PNG of up to 5 MB |
+| `GET /enrollments/me` | `/account` |
+
+- The access token stays in memory. The refresh token is a cookie that scripts cannot read. It is `SameSite=Strict`, so the site and the backend must share a parent domain, such as `www.example.org` and `api.example.org`.
+- The backend must list this site's address in `CLIENT_ORIGINS`.
+- Courses are never replaced with sample data, because the form takes real applications.
+
 ## Verification and editorial sources
 
 - [Institute](https://www.iisrr.in/), [contact](https://www.iisrr.in/comtact-us/), [objectives](https://www.iisrr.in/aims-objectives/) and [activities](https://www.iisrr.in/activites/) supply the institutional record. The homepage and [2024 conference brochure](https://www.iisrr.in/mainsite/wp-content/uploads/2024/10/1.-Provisional-Announce-Brochure-IISRR-World-Conference2024-on-Paradism-Shift-in-Academia-Scope-of-AI-Integration.pdf) agree on legacy number 10729. The brochure gives digital SO210729. The journal landing page lists 10730. Confirm before reusing that legacy number.

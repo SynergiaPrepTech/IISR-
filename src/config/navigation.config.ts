@@ -58,7 +58,7 @@ export const navigation: [string, string | Item[]][] = [
   [
     "Training",
     [
-      ["Courses", "/"],
+      ["Courses", "/courses"],
       ["Workshops", links.training],
       ["Webinars", official("webinar")],
     ],

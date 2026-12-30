@@ -12,6 +12,11 @@ export function apiEnvironment() {
     base: source === "api" ? trim(address.parse(process.env.API_BASE_URL)) : "",
   };
 }
+/** The backend for accounts and courses, or null when it is not connected. */
+export function accountBase() {
+  const value = process.env.NEXT_PUBLIC_ACCOUNT_API_URL;
+  return value ? trim(address.parse(value)) : null;
+}
 /** Where the backend serves photographs, or null when no backend is configured. */
 export function mediaBase() {
   if (process.env.MEDIA_BASE_URL) return trim(address.parse(process.env.MEDIA_BASE_URL));

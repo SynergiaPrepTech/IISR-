@@ -39,12 +39,22 @@ export default defineConfig({
     },
   ],
 
-  webServer: {
-    command: "npm run dev",
-    url: "http://localhost:3000",
-    // The tests expect the bundled content, whatever .env.local says.
-    env: { HOME_DATA_SOURCE: "mock" },
-    reuseExistingServer: !process.env.CI,
-    timeout: 120000,
-  },
+  webServer: [
+    {
+      command: "node tests/e2e/courses-server.mjs",
+      url: "http://localhost:4010/api/v1/courses",
+      reuseExistingServer: !process.env.CI,
+    },
+    {
+      command: "npm run dev",
+      url: "http://localhost:3000",
+      // The tests expect the bundled content, whatever .env.local says.
+      env: {
+        HOME_DATA_SOURCE: "mock",
+        NEXT_PUBLIC_ACCOUNT_API_URL: "http://localhost:4010/api/v1",
+      },
+      reuseExistingServer: !process.env.CI,
+      timeout: 120000,
+    },
+  ],
 });
