@@ -19,6 +19,7 @@ export const metadata: Metadata = {
   icons: { icon: site.logo },
   openGraph: { title, description, type: "website" },
 };
+
 async function Members() {
   await connection();
   const people = await getEditorialBoard();
@@ -28,6 +29,7 @@ async function Members() {
     <ThinkTankUnavailable empty={people !== null} />
   );
 }
+
 export default function EditorialBoard() {
   return (
     <>

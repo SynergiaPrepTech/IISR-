@@ -1,11 +1,45 @@
 import { z } from "zod";
 
 /* The backend's replies */
+const text = z.string().nullish();
 export const courseSchema = z.object({
   id: z.string(),
   title: z.string(),
   fee: z.number(),
+  // Null when not given, and left out by a backend from before these existed.
+  summary: text,
+  level: z.enum(["beginner", "intermediate", "advanced"]).nullish(),
+  mode: z.enum(["online", "offline", "hybrid"]).nullish(),
+  duration: text,
+  startDate: text,
+  institute: z.object({ id: z.string(), name: z.string() }).nullish(),
+  thumbnail: text,
 });
+/** Everything a course says in public. Its notes are private and asked for separately. */
+export const courseDetailsSchema = courseSchema.extend({
+  description: text,
+  instructor: text,
+  eligibility: text,
+  banner: text,
+  instructors: z
+    .array(
+      z.object({
+        id: z.string(),
+        name: z.string(),
+        designation: text,
+        photo: z.object({ src: z.string() }).nullish(),
+      }),
+    )
+    .nullish(),
+  keyKnowledge: z.array(z.string()).nullish(),
+  importantNotes: z.array(z.string()).nullish(),
+  additionalDetails: z
+    .array(z.object({ label: z.string(), value: z.string() }))
+    .nullish(),
+});
+export const courseNotesSchema = z.array(
+  z.object({ id: z.string(), title: z.string(), size: z.number() }),
+);
 export const coursesSchema = z.array(courseSchema);
 export const enrollmentSchema = z.object({
   id: z.string(),

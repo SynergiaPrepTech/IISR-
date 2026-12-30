@@ -8,12 +8,14 @@ import { issn, subjectGroups } from "@/features/journal/data/journal.data";
 const title = "Subject coverage | " + site.name + " (IISRR)";
 const description =
   "The subjects covered by the peer-reviewed IISRR journal, from sciences and engineering to law, management and the arts.";
+
 export const metadata: Metadata = {
   title,
   description,
   icons: { icon: site.logo },
   openGraph: { title, description, type: "website" },
 };
+
 export default function SubjectCoveragePage() {
   return (
     <>

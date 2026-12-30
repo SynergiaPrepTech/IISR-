@@ -1,6 +1,7 @@
 import { CardSkeleton } from "@/components/feedback/skeletons/CardSkeleton";
 import { prose } from "@/components/shared/styles";
 import { Skeleton } from "@/components/ui/skeleton";
+
 export function GalleryLoading({ filters = false }: { filters?: boolean }) {
   return (
     <div role="status">
@@ -20,6 +21,7 @@ export function GalleryLoading({ filters = false }: { filters?: boolean }) {
     </div>
   );
 }
+
 export function GalleryUnavailable({ empty }: { empty: boolean }) {
   return empty ? (
     <p className={`${prose} text-prose`}>No photographs have been published yet.</p>

@@ -8,12 +8,14 @@ import { CollaborationSection } from "@/features/home/components/CollaborationSe
 const title = "Rules & regulations | " + site.name + " (IISRR)";
 const description =
   "Important points from the rules and regulations of IISRR: definitions, membership, types of membership and cessation.";
+
 export const metadata: Metadata = {
   title,
   description,
   icons: { icon: site.logo },
   openGraph: { title, description, type: "website" },
 };
+
 export default function RulesRegulationsPage() {
   return (
     <>

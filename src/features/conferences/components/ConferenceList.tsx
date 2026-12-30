@@ -65,6 +65,7 @@ function EventRow({ event: e, today }: { event: Event; today: string }) {
     </article>
   );
 }
+
 export function ConferenceList({ events, today }: { events: Event[]; today: string }) {
   const upcoming = events
     .filter((e) => e.end >= today)

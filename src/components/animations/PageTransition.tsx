@@ -10,6 +10,7 @@ const skipWhenSeen = `try{if(sessionStorage.getItem("iisrr-opened"))document.get
  * Opening sequence for the first visit. It is timed in CSS and never waits for JavaScript,
  * so it cannot trap the visitor. Pointer and keyboard input pass through it.
  */
+
 export function PageTransition() {
   const opening = useRef<HTMLDivElement>(null);
   const [finished, setFinished] = useState(false);

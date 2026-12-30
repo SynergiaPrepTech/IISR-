@@ -4,6 +4,7 @@ import { enrollmentSchema, enrollmentsSchema } from "../schemas/courses.schema";
 import type { ApplicationValues } from "../types/courses.types";
 export const getOwnEnrollments = () =>
   accountRequest(endpoints.ownEnrollments, enrollmentsSchema);
+
 export function applyForCourse(
   courseId: string,
   { receipt, ...details }: ApplicationValues,

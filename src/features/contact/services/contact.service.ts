@@ -15,6 +15,7 @@ function fieldErrors(body: unknown): ContactErrors {
     }
   return errors;
 }
+
 export async function sendMessage(values: ContactMessage): Promise<ContactState> {
   const { data, errors } = validateMessage(values);
   if (!data) return { status: "invalid", errors, values };

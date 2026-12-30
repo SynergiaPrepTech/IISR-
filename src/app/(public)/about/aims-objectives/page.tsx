@@ -10,12 +10,14 @@ import { CollaborationSection } from "@/features/home/components/CollaborationSe
 const title = "Aims & objectives | " + site.name + " (IISRR)";
 const description =
   "The aims and objectives of IISRR: education, research, health, relief and social reform for disadvantaged communities.";
+
 export const metadata: Metadata = {
   title,
   description,
   icons: { icon: site.logo },
   openGraph: { title, description, type: "website" },
 };
+
 export default function AimsObjectivesPage() {
   return (
     <>

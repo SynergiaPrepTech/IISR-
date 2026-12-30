@@ -14,12 +14,14 @@ import { CollaborationSection } from "@/features/home/components/CollaborationSe
 const title = "Photo gallery | " + site.name + " (IISRR)";
 const description =
   "Photographs of IISRR’s research, field surveys, conferences and community programmes.";
+
 export const metadata: Metadata = {
   title,
   description,
   icons: { icon: site.logo },
   openGraph: { title, description, type: "website" },
 };
+
 async function Photographs() {
   await connection();
   const photos = await getGalleryPhotos();
@@ -29,6 +31,7 @@ async function Photographs() {
     <GalleryUnavailable empty={photos !== null} />
   );
 }
+
 export default function Gallery() {
   return (
     <>

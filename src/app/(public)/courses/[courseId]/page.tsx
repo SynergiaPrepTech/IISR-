@@ -9,35 +9,51 @@ import {
   CoursesLoading,
   CoursesUnavailable,
 } from "@/features/courses/components/CoursesStatus";
+import { CourseDetails } from "@/features/courses/components/CourseDetails";
+import { CourseNotes } from "@/features/courses/components/CourseNotes";
 import { EnrollmentForm } from "@/features/courses/forms/EnrollmentForm";
-import { getCourses } from "@/features/courses/services/courses.service";
+import { getCourse } from "@/features/courses/services/courses.service";
 import { formatMoney } from "@/utils/formatMoney";
-export const metadata: Metadata = {
-  title: "Apply for a course | " + site.name + " (IISRR)",
-  icons: { icon: site.logo },
-};
+export async function generateMetadata({
+  params,
+}: PageProps<"/courses/[courseId]">): Promise<Metadata> {
+  await connection();
+  const course = await getCourse((await params).courseId);
+  const title = (course?.title ?? "Course") + " | " + site.name + " (IISRR)";
+  const description = course?.summary ?? undefined;
+  return {
+    title,
+    description,
+    icons: { icon: site.logo },
+    openGraph: { title, description, type: "website" },
+  };
+}
 const subheading = `${serif} mb-7 text-section leading-[1.02] font-normal`;
 const inline = `${link} font-semibold underline`;
+
 async function Course({ params }: Pick<PageProps<"/courses/[courseId]">, "params">) {
   await connection();
   const { courseId } = await params;
-  const courses = await getCourses();
-  if (!courses)
+  const course = await getCourse(courseId);
+  if (course === null)
     return (
       <div className={`${wrap} py-section`}>
         <h1 className={subheading}>Course unavailable</h1>
         <CoursesUnavailable empty={false} />
       </div>
     );
-  const course = courses.find(({ id }) => id === courseId);
   if (!course) notFound();
   return (
     <>
       <PageHeader heading={course.title}>
-        Course fee: {formatMoney(course.fee)}
+        {course.summary || <>Course fee: {formatMoney(course.fee)}</>}
       </PageHeader>
+      <CourseDetails course={course}>
+        <CourseNotes courseId={course.id} />
+      </CourseDetails>
       <section
-        className={`${wrap} py-section max-tablet:grid-cols-[1fr] max-tablet:gap-12 grid grid-cols-[1fr_1.5fr] gap-[7%]`}
+        id="apply"
+        className={`${wrap} py-section max-tablet:grid-cols-[1fr] max-tablet:gap-12 grid scroll-mt-24 grid-cols-[1fr_1.5fr] gap-[7%]`}
       >
         <div>
           <h2 className={subheading}>How to enrol</h2>
@@ -68,6 +84,7 @@ async function Course({ params }: Pick<PageProps<"/courses/[courseId]">, "params
     </>
   );
 }
+
 export default function CoursePage({ params }: PageProps<"/courses/[courseId]">) {
   return (
     <Suspense

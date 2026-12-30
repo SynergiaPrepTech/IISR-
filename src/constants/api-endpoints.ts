@@ -16,6 +16,10 @@ export const accountEndpoints = {
   logout: "/auth/logout",
   me: "/auth/me",
   courses: "/courses",
+  course: (id: string) => "/courses/" + encodeURIComponent(id),
+  courseNotes: (id: string) => `/courses/${encodeURIComponent(id)}/notes`,
+  courseNoteFile: (id: string, noteId: string) =>
+    `/courses/${encodeURIComponent(id)}/notes/${encodeURIComponent(noteId)}/file`,
   enrollments: "/enrollments",
   ownEnrollments: "/enrollments/me",
 };

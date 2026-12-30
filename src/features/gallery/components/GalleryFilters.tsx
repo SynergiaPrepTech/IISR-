@@ -1,6 +1,7 @@
 "use client";
 import { note, quietLink, underline } from "@/components/shared/styles";
 const filter = `${quietLink} ${underline} relative flex min-h-[52px] min-w-11 items-center gap-[7px] font-semibold after:-bottom-px after:h-[3px] after:bg-institute-primary aria-pressed:font-[750] aria-pressed:after:scale-x-100 max-phone:min-h-11`;
+
 export function GalleryFilters({
   options,
   selected,

@@ -148,15 +148,18 @@ These use another backend address, `NEXT_PUBLIC_ACCOUNT_API_URL`, and the answer
 
 | Request | Used by |
 | --- | --- |
-| `GET /courses` | `/courses` and `/courses/[courseId]`, on the server, read on every visit so new courses appear at once |
+| `GET /courses` | `/courses`, on the server, read on every visit so new courses appear at once |
+| `GET /courses/:id` | `/courses/[courseId]`, on the server. Everything public about one course |
+| `GET /courses/:id/notes`, `/courses/:id/notes/:noteId/file` | The notes on `/courses/[courseId]`, in the browser, only for people with an approved application |
 | `POST /auth/register`, `/auth/register/verify` | `/register`, with an emailed code |
 | `POST /auth/login`, `/auth/login/otp`, `/auth/login/otp/verify` | `/login`, with a password or an emailed code |
 | `POST /auth/refresh`, `/auth/logout`, `GET /auth/me` | The session on every account page |
 | `POST /enrollments` | The application form, as `multipart/form-data` with a PDF, JPG or PNG of up to 5 MB |
-| `GET /enrollments/me` | `/account` |
+| `GET /enrollments/me` | `/account`, the application form and the course notes |
 
 - The access token stays in memory. The refresh token is a cookie that scripts cannot read. It is `SameSite=Strict`, so the site and the backend must share a parent domain, such as `www.example.org` and `api.example.org`.
 - The backend must list this site's address in `CLIENT_ORIGINS`.
+- Course pictures are served from the same address as `NEXT_PUBLIC_ACCOUNT_API_URL`. Rebuild after changing it.
 - Courses are never replaced with sample data, because the form takes real applications.
 
 ## Verification and editorial sources

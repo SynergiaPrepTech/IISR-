@@ -5,6 +5,7 @@ const sheet = [
   "motion-screen:group-data-[reveal=waiting]/reveal:transition-none motion-screen:group-data-[reveal=waiting]/reveal:[clip-path:inset(0_0_100%_0)]",
   "[&_img]:w-full [&_img]:object-cover scroll-driven:[&_img]:animate-photo-drift scroll-driven:[&_img]:[animation-timeline:view()]",
 ].join(" ");
+
 /** Uncovers a photograph once, like a sheet being drawn back. */
 export function ImageReveal({ children }: { children: React.ReactNode }) {
   const { ref, state } = useReveal<HTMLDivElement>();

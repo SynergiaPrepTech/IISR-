@@ -27,6 +27,7 @@ import { CollaborationSection } from "@/features/home/components/CollaborationSe
 const title = site.name + " (IISRR)";
 const description =
   "Explore IISRR’s peer-reviewed journal, multidisciplinary research, conferences and community programmes in Kolkata and beyond.";
+
 export const metadata = {
   title,
   description,
@@ -40,6 +41,7 @@ export const metadata = {
     images: [new URL("/images/workshops/017.webp", site.url).href],
   },
 };
+
 const organisation = {
   "@context": "https://schema.org",
   "@type": "Organization",
@@ -51,6 +53,7 @@ const organisation = {
   address: site.address,
   logo: new URL(site.logo, site.url).href,
 };
+
 async function Content() {
   await connection();
   const data = await getHomePageData().catch((error) => {

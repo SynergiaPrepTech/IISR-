@@ -6,9 +6,17 @@ const receipt = {
   buffer: Buffer.from("%PDF"),
 };
 /** Answers for the browser, as the backend gives them. */
-async function backend(page: Page, signedIn: boolean) {
+async function backend(page: Page, signedIn: boolean, status?: "pending" | "approved") {
   const sent: string[] = [];
-  let items: object[] = [];
+  const application = {
+    id: "e1",
+    status: status ?? "pending",
+    course: { id: "c1", title: "Research Methods" },
+    payment: { amountPaid: 1500, transactionReference: "UTR-1" },
+    rejectionReason: null,
+    createdAt: "2026-01-16T10:00:00.000Z",
+  };
+  let items: object[] = status ? [application] : [];
   await page.route(api + "/**", async (route) => {
     const request = route.request();
     const headers = {
@@ -40,18 +48,15 @@ async function backend(page: Page, signedIn: boolean) {
         roles: [],
       });
     if (path === "/enrollments/me") return good(items);
+    if (path.startsWith("/courses/c1/notes")) sent.push(path);
+    if (path === "/courses/c1/notes")
+      return good([{ id: "n1", title: "Week 1", size: 2048 }]);
+    if (path === "/courses/c1/notes/n1/file")
+      return route.fulfill({ headers, contentType: "application/pdf", body: "%PDF" });
     if (path === "/enrollments") {
       sent.push(request.headers()["content-type"]);
-      const item = {
-        id: "e1",
-        status: "pending",
-        course: { id: "c1", title: "Research Methods" },
-        payment: { amountPaid: 1500, transactionReference: "UTR-1" },
-        rejectionReason: null,
-        createdAt: "2026-01-16T10:00:00.000Z",
-      };
-      items = [item];
-      return good(item);
+      items = [application];
+      return good(application);
     }
     return good({ accessToken: "t" });
   });
@@ -99,4 +104,52 @@ test("an application needs a receipt, then appears in the account", async ({ pag
   await fits(page);
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page.getByText("Sign in to see your course applications.")).toBeVisible();
+});
+test("a visitor reads every detail, but has to sign in for the notes", async ({
+  page,
+}) => {
+  const sent = await backend(page, false);
+  await page.goto("/courses");
+  await expect(page.getByText("Design a study and write it up.")).toBeVisible();
+  await page.goto("/courses/c1");
+  await expect(page).toHaveTitle(/^Research Methods/);
+  for (const text of [
+    "Week 1: sampling.",
+    "Design a survey",
+    "Bring a laptop",
+    "Graduates in any subject.",
+    "Asha Rao",
+    "Dr Guest",
+    "Test Institute",
+    "8 weeks",
+    "1 February 2027",
+    "Language",
+  ])
+    await expect(page.getByText(text).first()).toBeVisible();
+  await fits(page);
+  await expect(page.getByText("Week 1", { exact: true })).toHaveCount(0);
+  await page.getByRole("link", { name: "Sign in to see the notes" }).click();
+  await expect(page).toHaveURL(/\/login\?next=%2Fcourses%2Fc1%23course-notes$/);
+  expect(sent).toEqual([]);
+});
+test("the notes stay closed until the application is approved", async ({ page }) => {
+  const sent = await backend(page, true, "pending");
+  await page.goto("/courses/c1");
+  await expect(page.getByText("once the institute has approved")).toBeVisible();
+  expect(sent).toEqual([]);
+});
+test("an enrolled person downloads the notes", async ({ page }) => {
+  await backend(page, true, "approved");
+  await page.goto("/account");
+  await page.getByRole("link", { name: "Open the course notes" }).click();
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download Week 1" }).click();
+  expect((await download).suggestedFilename()).toBe("Week 1.pdf");
+  await fits(page);
+});
+test("a course that does not exist is not found", async ({ page }) => {
+  await backend(page, false);
+  await page.goto("/courses/c404");
+  await expect(page.getByText("Research Methods")).toHaveCount(0);
+  await expect(page.getByRole("button", { name: "Send application" })).toHaveCount(0);
 });

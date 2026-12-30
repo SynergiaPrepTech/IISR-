@@ -16,6 +16,7 @@ const page = [
   "has-[#opening:not([hidden])]:[--opening:2.3s]",
   "motion-reduce:**:animate-none! motion-reduce:**:transition-none! motion-reduce:[&_*::after]:animate-none! motion-reduce:[&_*::after]:transition-none!",
 ].join(" ");
+
 export default function PublicLayout({ children }: { children: React.ReactNode }) {
   return (
     <div

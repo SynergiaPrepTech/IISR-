@@ -22,7 +22,15 @@ function Application({ item }: { item: Enrollment }) {
           Applied {formatDate(kolkataDate(new Date(item.createdAt)))}
         </p>
         {status === "approved" && (
-          <p className={`${prose} mt-3`}>You are enrolled in this course.</p>
+          <>
+            <p className={`${prose} mt-3`}>You are enrolled in this course.</p>
+            <a
+              className={`${actionStyles.plain} mt-1`}
+              href={`/courses/${course.id}#course-notes`}
+            >
+              Open the course notes
+            </a>
+          </>
         )}
         {status === "rejected" && (
           <>

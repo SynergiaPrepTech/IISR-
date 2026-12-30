@@ -20,6 +20,7 @@ export const metadata: Metadata = {
   icons: { icon: site.logo },
   openGraph: { title, description, type: "website" },
 };
+
 async function People() {
   await connection();
   const people = await getThinkTank();
@@ -29,6 +30,7 @@ async function People() {
     <ThinkTankUnavailable empty={people !== null} />
   );
 }
+
 export default function ThinkTank() {
   return (
     <>

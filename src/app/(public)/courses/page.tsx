@@ -18,6 +18,7 @@ export const metadata: Metadata = {
   icons: { icon: site.logo },
   openGraph: { title, description, type: "website" },
 };
+
 async function Courses() {
   await connection();
   const courses = await getCourses();
@@ -27,6 +28,7 @@ async function Courses() {
     <CoursesUnavailable empty={courses !== null} />
   );
 }
+
 export default function CoursesPage() {
   return (
     <>

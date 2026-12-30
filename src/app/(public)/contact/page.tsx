@@ -16,6 +16,7 @@ export const metadata: Metadata = {
   openGraph: { title, description, type: "website" },
 };
 const subheading = `${serif} mb-7 text-section leading-[1.02] font-normal`;
+
 export default function Contact() {
   return (
     <>

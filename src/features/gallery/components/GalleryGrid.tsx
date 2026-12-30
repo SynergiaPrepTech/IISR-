@@ -16,6 +16,7 @@ const tile = [
 ].join(" ");
 const frame =
   "relative block h-[clamp(220px,27vw,400px)] w-full overflow-hidden max-phone:h-[40vw] max-phone:group-nth-[3n+1]/photo:h-[56vw] max-phone:group-[:nth-child(3n+2):last-of-type]/photo:h-[56vw]";
+
 export function GalleryGrid({ photos }: { photos: GalleryPhoto[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [index, set] = useState(0);

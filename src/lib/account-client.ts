@@ -153,3 +153,10 @@ export async function accountRequest<T>(
   };
   return read(await (signedIn ? sendSignedIn : send)(path, request), schema);
 }
+
+/** A private file, such as the notes of a course. It needs the token, so it cannot be a plain link. */
+export async function accountFile(path: string): Promise<Blob> {
+  // Long enough for 20 MB on a slow connection.
+  const response = await sendSignedIn(path, { credentials: "omit", timeout: 180000 });
+  return response.blob();
+}

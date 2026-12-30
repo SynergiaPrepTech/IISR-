@@ -53,7 +53,7 @@ Both use the same settings as the homepage. In mock mode `/gallery` shows bundle
 
 Set `NEXT_PUBLIC_ACCOUNT_API_URL` to the IISRR backend, for example `http://localhost:8520/api/v1`, and restart. It is separate from `HOME_DATA_SOURCE`, so the other pages can stay on bundled content. While it is empty, the header hides "Sign in" and the course pages say that courses could not be loaded.
 
-Visitors register or sign in, choose a course at `/courses`, and send a payment receipt. `/account` shows each decision. Applications are approved or rejected in the admin portal, which is on the journal's site at `/admin`. [Backend integration](docs/api-integration.md#accounts-and-courses) lists the requests.
+Visitors register or sign in, choose a course at `/courses`, and send a payment receipt. `/account` shows each decision. A course page shows every public detail. Its notes are private: a visitor is asked to sign in, and only people with an approved application for that course see them and can download them. Applications are approved or rejected in the admin portal, which is on the journal's site at `/admin`. [Backend integration](docs/api-integration.md#accounts-and-courses) lists the requests.
 
 ## Where to make changes
 

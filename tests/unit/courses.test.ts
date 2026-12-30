@@ -1,7 +1,13 @@
 import { afterEach, expect, test, vi } from "vitest";
 import { nextPath, withNext } from "@/features/auth/utils/next-path.utils";
 import { applicationSchema } from "@/features/courses/schemas/courses.schema";
-import { getCourses, loadCourses } from "@/features/courses/services/courses.service";
+import {
+  getCourse,
+  getCourses,
+  loadCourses,
+} from "@/features/courses/services/courses.service";
+import { courseFacts } from "@/features/courses/utils/course-facts.utils";
+import { formatFileSize } from "@/utils/formatFileSize";
 import { formatMoney } from "@/utils/formatMoney";
 
 afterEach(() => {
@@ -66,4 +72,36 @@ test("signing in only returns to pages on this site", () => {
 test("shows paise only when there are some", () => {
   expect(formatMoney(150000)).toBe("₹1,50,000");
   expect(formatMoney(999.5)).toBe("₹999.50");
+});
+test("tells a course that is gone from one that did not load", async () => {
+  const course = { id: "c1", title: "Research Methods", fee: 1500, keyKnowledge: ["A"] };
+  vi.stubEnv("NEXT_PUBLIC_ACCOUNT_API_URL", "http://localhost:8520/api/v1");
+  const answer = (status: number, data: unknown = null) =>
+    vi.stubGlobal(
+      "fetch",
+      vi.fn().mockResolvedValue(Response.json({ data }, { status })),
+    );
+  answer(200, course);
+  expect(await getCourse("c1")).toEqual(course);
+  for (const status of [400, 404]) {
+    answer(status);
+    expect(await getCourse("c1")).toBeUndefined();
+  }
+  answer(503);
+  expect(await getCourse("c1")).toBeNull();
+});
+test("names only the facts that were given", () => {
+  const course = { id: "c1", title: "Ethics", fee: 1, duration: null };
+  expect(courseFacts(course)).toEqual([]);
+  expect(courseFacts({ ...course, mode: "offline", startDate: "2027-02-01" })).toEqual([
+    ["How it is taught", "In person"],
+    ["Starts", "1 February 2027"],
+  ]);
+});
+test("writes the size of a file", () => {
+  expect([10, 2048, 1.5 * 1024 * 1024].map(formatFileSize)).toEqual([
+    "1 KB",
+    "2 KB",
+    "1.5 MB",
+  ]);
 });
