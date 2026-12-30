@@ -9,6 +9,7 @@ The backend lives in its own repository. This document is the contract it implem
 | `GET /gallery?limit=8` | Homepage gallery section | 200 `{ "data": [ … ] }`         |
 | `GET /think-tank`      | `/think-tank`            | 200 `{ "data": [ … ] }`         |
 | `GET /governing-body`  | `/about/governing-body`  | 200 `{ "data": [ … ] }`         |
+| `GET /editorial-board` | `/journal/editorial-board` | 200 `{ "data": [ … ] }`       |
 | `POST /contact`        | `/contact`               | 201 `{ "data": { "id": "…" } }` |
 
 Paths are relative to `API_BASE_URL`. All requests come from the Next.js server, never the browser, so CORS is not needed. It also means every contact message arrives from one IP address, so per-visitor rate limits based on that address will not work.
@@ -18,6 +19,8 @@ Paths are relative to `API_BASE_URL`. All requests come from the Next.js server,
 | Variable         | Meaning                                                                                               |
 | ---------------- | ----------------------------------------------------------------------------------------------------- |
 | HOME_DATA_SOURCE | `mock` by default, for the whole site: bundled content, no requests. Set to `api` to use the backend. |
+| MEMBERS_DATA_SOURCE | `mock` or `api`, for the governing body and editorial board only. Defaults to `HOME_DATA_SOURCE`. Set it to `api` in production, or edits made by admins do not show. |
+| GALLERY_DATA_SOURCE | `mock` or `api`, for the photo gallery only, on `/gallery` and the homepage. Defaults to `HOME_DATA_SOURCE`. |
 | API_BASE_URL     | Required for API mode, e.g. `http://localhost:5000/api/v1`. Use HTTPS outside local development.      |
 | MEDIA_BASE_URL   | Optional. Where uploaded photographs are served. Defaults to the origin of `API_BASE_URL`.            |
 
@@ -70,7 +73,7 @@ The fetch timeout is six seconds. HTTP errors, invalid JSON, invalid payloads, t
 
 `category` is optional. Distinct categories become the filters on `/gallery` once there are two or more. Use a different `src` for each photograph. Upload images about 1600px wide. An empty array is valid and shows a message.
 
-Timeouts and caching match the homepage, so a new upload appears after about five to fifteen minutes. If the request fails, only the gallery section shows a message.
+Timeouts match the homepage. The gallery is not cached, so a new upload appears on the next visit. If the request fails, only the gallery section shows a message.
 
 ## Think Tank
 
@@ -105,6 +108,12 @@ Timeouts and caching match the homepage. If the request fails, only the list of 
 ## Governing body
 
 `GET /governing-body` returns the members in display order. Each record has the same fields and rules as a Think Tank person. Put the designation, such as `General Secretary`, in `role` and the occupation in `positions`. The complete example is [the fixture](../src/features/about/data/governing-body.data.ts).
+
+The governing body and editorial board are not cached. They are read on every visit, so changes made by an admin appear at once.
+
+## Editorial board
+
+`GET /editorial-board` works like the governing body. In mock mode the page shows the bundled Think Tank people, who are the published editorial board.
 
 ## Contact form
 
