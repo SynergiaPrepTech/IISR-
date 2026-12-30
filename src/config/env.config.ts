@@ -20,6 +20,9 @@ export const galleryEnvironment = () =>
   apiEnvironment(process.env.GALLERY_DATA_SOURCE || process.env.HOME_DATA_SOURCE);
 /** The homepage slides come from the homepage data unless this switch is set. */
 export const heroEnvironment = () => apiEnvironment(process.env.HERO_DATA_SOURCE ?? "");
+/** The contact form can use the backend before the other pages do. */
+export const contactEnvironment = () =>
+  apiEnvironment(process.env.CONTACT_DATA_SOURCE || process.env.HOME_DATA_SOURCE);
 /** The backend for accounts and courses, or null when it is not connected. */
 export function accountBase() {
   const value = process.env.NEXT_PUBLIC_ACCOUNT_API_URL;

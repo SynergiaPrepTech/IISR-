@@ -23,6 +23,7 @@ Paths are relative to `API_BASE_URL`. All requests come from the Next.js server,
 | MEMBERS_DATA_SOURCE | `mock` or `api`, for the governing body and editorial board only. Defaults to `HOME_DATA_SOURCE`. Set it to `api` in production, or edits made by admins do not show. |
 | GALLERY_DATA_SOURCE | `mock` or `api`, for the photo gallery only, on `/gallery` and the homepage. Defaults to `HOME_DATA_SOURCE`. |
 | HERO_DATA_SOURCE | `mock` or `api`, for the slides at the top of the homepage only. Defaults to `mock`, which uses `slides` from the homepage data. |
+| CONTACT_DATA_SOURCE | `mock` or `api`, for the contact form only. Defaults to `HOME_DATA_SOURCE`. Without `api` the form cannot deliver messages. |
 | API_BASE_URL     | Required for API mode, e.g. `http://localhost:5000/api/v1`. Use HTTPS outside local development.      |
 | MEDIA_BASE_URL   | Optional. Where uploaded photographs are served. Defaults to the origin of `API_BASE_URL`.            |
 
