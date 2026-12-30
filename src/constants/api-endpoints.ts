@@ -2,6 +2,7 @@
 export const endpoints = {
   homepage: "/homepage",
   gallery: "/gallery",
+  heroSlides: "/hero-slides",
   contact: "/contact",
 };
 /** Accounts and courses, relative to NEXT_PUBLIC_ACCOUNT_API_URL. */
